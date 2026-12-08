@@ -72,6 +72,22 @@ Dos reglas que surgieron de medir:
 1. `#CE97EB` sobre blanco da 2.26:1. En modo claro el violeta de marca no sirve como texto: se usa `#7A2E9E`.
 2. `#E5384F` sobre `#CE97EB` da 1.85:1. El rojo nunca se apoya sobre el violeta claro.
 
+## Design system
+
+Los tokens dicen que colores existen. El sistema dice como se construye una interfaz con ellos:
+tipografia, espacio, radios, elevacion, movimiento, componentes y estados.
+
+| Archivo | Que es |
+|---|---|
+| `docs/design-system.md` | El sistema completo: principios, escala tipografica, componentes y anti-patrones |
+| `docs/tokens.extended.json` | Los grupos nuevos (tipografia, espacio, radio, elevacion, motion, semanticos). Se compone con `tokens.json`, no lo duplica |
+| `docs/tokens.css` | Custom properties listas para consumir. Generado desde los dos JSON: no se edita a mano |
+
+Dos defectos del kit que el sistema corrige, medidos:
+
+3. `line` (`#3A2445`) da **1.39:1** sobre `canvas`: sirve para separadores, nunca para el borde de un control. Para eso esta `line-interactive` (`#7C6B86`, 3.82:1 sobre `surface`).
+4. `accent` como texto de error sobre `surface` da **4.45:1**: no llega a AA. Para texto esta `danger-text` (`#F3657A`, 6.17:1).
+
 Regla de composicion: el PNG `-dark` tiene el fondo `#0D0E12` horneado y solo va en contextos de ese color
 (avatares, social preview, fondos propios). En un README de GitHub se usa el transparente, o el monocromo
 para modo claro.

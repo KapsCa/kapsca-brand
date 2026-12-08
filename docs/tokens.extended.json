@@ -1,0 +1,275 @@
+{
+  "$extends": "./tokens.json",
+  "meta": {
+    "version": "1.0.0",
+    "audited": "2026-12-08",
+    "method": "WCAG 2.x contrast (relative luminance), computed per pair",
+    "note": "Este archivo NO repite los colores base: se compone con tokens.json. Sólo agrega los grupos que el kit no tenía (tipografía, espacio, radio, elevación, movimiento, estados semánticos y borde interactivo). Incluye el grupo scene (fondos animados)."
+  },
+  "typography": {
+    "family": {
+      "display": "\"Times New Roman\", Times, \"Liberation Serif\", serif",
+      "ui": "ui-sans-serif, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, \"Cascadia Code\", Consolas, monospace"
+    },
+    "usage": {
+      "display": "Titulares y números de impacto. Nunca por debajo de 21 px.",
+      "ui": "Todo el texto de interfaz, cuerpo, labels, botones y tablas.",
+      "mono": "Código, tokens, valores hex, IDs y columnas numéricas."
+    },
+    "weight": {
+      "display": [
+        400,
+        700
+      ],
+      "ui": [
+        400,
+        500,
+        600
+      ],
+      "mono": [
+        400,
+        500
+      ]
+    },
+    "scale": {
+      "display-xl": {
+        "size": 48,
+        "line": 1.05,
+        "tracking": "-0.02em"
+      },
+      "display": {
+        "size": 36,
+        "line": 1.1,
+        "tracking": "-0.015em"
+      },
+      "h1": {
+        "size": 28,
+        "line": 1.15,
+        "tracking": "-0.010em"
+      },
+      "h2": {
+        "size": 21,
+        "line": 1.25,
+        "tracking": "-0.005em"
+      },
+      "h3": {
+        "size": 17,
+        "line": 1.35,
+        "tracking": "0"
+      },
+      "body-lg": {
+        "size": 15,
+        "line": 1.55,
+        "tracking": "0"
+      },
+      "body": {
+        "size": 13,
+        "line": 1.55,
+        "tracking": "0"
+      },
+      "caption": {
+        "size": 12,
+        "line": 1.45,
+        "tracking": "0"
+      },
+      "eyebrow": {
+        "size": 11,
+        "line": 1.2,
+        "tracking": "0.12em",
+        "transform": "uppercase"
+      },
+      "code": {
+        "size": 12,
+        "line": 1.5,
+        "tracking": "0",
+        "family": "mono"
+      }
+    }
+  },
+  "space": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "6": 24,
+    "8": 32,
+    "12": 48,
+    "16": 64,
+    "24": 96,
+    "0.5": 2,
+    "note": "Base 4. Todo espaciado es múltiplo de 4 salvo el hairline de 2 px."
+  },
+  "radius": {
+    "hairline": 2,
+    "sm": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "pill": 999
+  },
+  "border": {
+    "width": {
+      "hairline": 1,
+      "strong": 1.5
+    },
+    "note": "Bordes de 1 px siempre; 1.5 sólo en el borde inferior de tabs activos."
+  },
+  "elevation": {
+    "dark": {
+      "e0": {
+        "shadow": "none",
+        "use": "contenido plano sobre canvas"
+      },
+      "e1": {
+        "shadow": "0 1px 2px #0D0E12CC, inset 0 1px 0 #FFFFFF08",
+        "use": "tarjetas y filas elevadas"
+      },
+      "e2": {
+        "shadow": "0 8px 24px #00000059, inset 0 1px 0 #FFFFFF0A",
+        "use": "popovers, menús, tooltips"
+      },
+      "e3": {
+        "shadow": "0 24px 64px #00000073",
+        "use": "diálogos y hojas modales"
+      },
+      "overlay": {
+        "scrim": "#0D0E12B8",
+        "use": "fondo de diálogo (72%)"
+      },
+      "glass": {
+        "surface": "#180F1F9E",
+        "blur": "18px",
+        "border": "#3A2445",
+        "use": "paneles sobre una escena animada; nunca sobre texto largo"
+      }
+    },
+    "light": {
+      "e0": {
+        "shadow": "none"
+      },
+      "e1": {
+        "shadow": "0 1px 2px #1B14200F"
+      },
+      "e2": {
+        "shadow": "0 8px 24px #1B142014"
+      },
+      "e3": {
+        "shadow": "0 24px 64px #1B14201F"
+      },
+      "overlay": {
+        "scrim": "#1B142080"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": 90,
+      "fast": 160,
+      "base": 240,
+      "slow": 400,
+      "ambient": 900
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "decelerate": "cubic-bezier(0, 0, 0.2, 1)",
+      "accelerate": "cubic-bezier(0.4, 0, 1, 1)",
+      "spring": "cubic-bezier(0.34, 1.4, 0.36, 1)"
+    },
+    "rules": [
+      "Ninguna respuesta de interfaz supera los 400 ms: la retroalimentación se siente tardía.",
+      "Sólo se animan opacity y transform. Nunca width, height, top ni left.",
+      "Con prefers-reduced-motion: reduce, toda animación baja a opacity en 90 ms y el fondo animado queda quieto."
+    ]
+  },
+  "semantic": {
+    "dark": {
+      "success": "#4FD1A5",
+      "success-text": "#4FD1A5",
+      "warning": "#F0B94E",
+      "warning-text": "#F0B94E",
+      "info": "#B26FE0",
+      "info-text": "#B26FE0",
+      "danger": "#E5384F",
+      "danger-text": "#F3657A",
+      "focus": "#CE97EB",
+      "line-interactive": "#7C6B86",
+      "disabled": "#ECE9F261"
+    },
+    "light": {
+      "success": "#1F7A5C",
+      "success-text": "#1F7A5C",
+      "warning": "#8A5A00",
+      "warning-text": "#8A5A00",
+      "info": "#7A2E9E",
+      "info-text": "#7A2E9E",
+      "danger": "#C42B40",
+      "danger-text": "#C42B40",
+      "focus": "#7A2E9E",
+      "line-interactive": "#7E7688",
+      "disabled": "#1B142061"
+    },
+    "contrast": {
+      "method": "WCAG 2.x sobre el canvas y sobre surface del mismo tema",
+      "dark": {
+        "success/canvas": "10.10:1",
+        "success/surface": "9.76:1",
+        "warning/canvas": "10.80:1",
+        "warning/surface": "10.43:1",
+        "info/canvas": "5.73:1",
+        "danger-text/canvas": "6.39:1",
+        "danger-text/surface": "6.17:1",
+        "focus/surface": "8.21:1",
+        "line-interactive/surface": "3.82:1",
+        "line-interactive/raised": "3.47:1"
+      },
+      "light": {
+        "success/canvas": "5.05:1",
+        "warning/canvas": "5.70:1",
+        "info/canvas": "7.45:1",
+        "danger-text/canvas": "5.36:1",
+        "focus/canvas": "7.45:1",
+        "line-interactive/canvas": "4.18:1"
+      }
+    }
+  },
+  "base-contrast-reminder": {
+    "note": "Valores ya existentes en tokens.json, medidos acá para que el sistema los pueda citar.",
+    "dark": {
+      "ink/canvas": "16.08:1",
+      "ink/surface": "15.53:1",
+      "ink/surface-raised": "14.12:1",
+      "ink-muted/canvas": "5.79:1",
+      "ink-muted/surface": "5.59:1",
+      "ink-muted/surface-raised": "5.09:1",
+      "brand/canvas": "8.50:1",
+      "brand/surface": "8.21:1",
+      "brand-strong/canvas": "5.73:1",
+      "accent/canvas": "4.60:1",
+      "accent/surface": "4.45:1",
+      "on-accent/accent": "4.60:1",
+      "canvas/brand": "8.50:1",
+      "line/canvas": "1.39:1",
+      "line-strong/canvas": "3.01:1",
+      "line-strong/surface": "2.90:1"
+    },
+    "light": {
+      "ink/canvas": "17.30:1",
+      "ink-muted/canvas": "6.64:1",
+      "brand/canvas": "7.45:1",
+      "accent/canvas": "5.36:1",
+      "line/canvas": "1.29:1",
+      "line-strong/canvas": "3.03:1"
+    }
+  },
+  "scene": {
+    "note": "Colores de escenas animadas (fondos). NO son colores de texto ni de control: su contraste no aplica a WCAG de texto. Derivados del kit y de los degradados del isotipo.",
+    "dark": {
+      "sky-top": "#2A1533",
+      "horizon-light": "#8A4F9E",
+      "moon": "#CE97EB"
+    },
+    "glass-over-sky": "#180F1F9E"
+  }
+}
