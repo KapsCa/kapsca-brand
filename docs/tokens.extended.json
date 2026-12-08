@@ -1,10 +1,10 @@
 {
   "$extends": "./tokens.json",
   "meta": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "audited": "2026-12-08",
     "method": "WCAG 2.x contrast (relative luminance), computed per pair",
-    "note": "Este archivo NO repite los colores base: se compone con tokens.json. Sólo agrega los grupos que el kit no tenía (tipografía, espacio, radio, elevación, movimiento, estados semánticos y borde interactivo). Incluye el grupo scene (fondos animados)."
+    "note": "Este archivo NO repite los colores base: se compone con tokens.json. Sólo agrega los grupos que el kit no tenía (tipografía, espacio, radio, elevación, movimiento, estados semánticos y borde interactivo). v2: paleta desplazada a índigo, cifras recalculadas."
   },
   "typography": {
     "family": {
@@ -189,12 +189,12 @@
       "success-text": "#4FD1A5",
       "warning": "#F0B94E",
       "warning-text": "#F0B94E",
-      "info": "#B26FE0",
-      "info-text": "#B26FE0",
+      "info": "#8A7AFF",
+      "info-text": "#8A7AFF",
       "danger": "#E5384F",
       "danger-text": "#F3657A",
-      "focus": "#CE97EB",
-      "line-interactive": "#7C6B86",
+      "focus": "#A28FFF",
+      "line-interactive": "#7772AC",
       "disabled": "#ECE9F261"
     },
     "light": {
@@ -202,35 +202,35 @@
       "success-text": "#1F7A5C",
       "warning": "#8A5A00",
       "warning-text": "#8A5A00",
-      "info": "#7A2E9E",
-      "info-text": "#7A2E9E",
+      "info": "#4A35B0",
+      "info-text": "#4A35B0",
       "danger": "#C42B40",
       "danger-text": "#C42B40",
-      "focus": "#7A2E9E",
-      "line-interactive": "#7E7688",
+      "focus": "#4A35B0",
+      "line-interactive": "#6E699C",
       "disabled": "#1B142061"
     },
     "contrast": {
       "method": "WCAG 2.x sobre el canvas y sobre surface del mismo tema",
       "dark": {
         "success/canvas": "10.10:1",
-        "success/surface": "9.76:1",
+        "success/surface": "9.73:1",
         "warning/canvas": "10.80:1",
-        "warning/surface": "10.43:1",
-        "info/canvas": "5.73:1",
+        "warning/surface": "10.40:1",
+        "info/canvas": "5.79:1",
         "danger-text/canvas": "6.39:1",
-        "danger-text/surface": "6.17:1",
-        "focus/surface": "8.21:1",
-        "line-interactive/surface": "3.82:1",
-        "line-interactive/raised": "3.47:1"
+        "danger-text/surface": "6.15:1",
+        "focus/surface": "7.00:1",
+        "line-interactive/surface": "4.23:1",
+        "line-interactive/raised": "3.82:1"
       },
       "light": {
         "success/canvas": "5.05:1",
         "warning/canvas": "5.70:1",
-        "info/canvas": "7.45:1",
+        "info/canvas": "8.32:1",
         "danger-text/canvas": "5.36:1",
-        "focus/canvas": "7.45:1",
-        "line-interactive/canvas": "4.18:1"
+        "focus/canvas": "8.32:1",
+        "line-interactive/canvas": "4.85:1"
       }
     }
   },
@@ -238,38 +238,38 @@
     "note": "Valores ya existentes en tokens.json, medidos acá para que el sistema los pueda citar.",
     "dark": {
       "ink/canvas": "16.08:1",
-      "ink/surface": "15.53:1",
-      "ink/surface-raised": "14.12:1",
-      "ink-muted/canvas": "5.79:1",
-      "ink-muted/surface": "5.59:1",
-      "ink-muted/surface-raised": "5.09:1",
-      "brand/canvas": "8.50:1",
-      "brand/surface": "8.21:1",
-      "brand-strong/canvas": "5.73:1",
+      "ink/surface": "15.48:1",
+      "ink/surface-raised": "13.97:1",
+      "ink-muted/canvas": "6.30:1",
+      "ink-muted/surface": "6.07:1",
+      "ink-muted/surface-raised": "5.48:1",
+      "brand/canvas": "7.27:1",
+      "brand/surface": "7.00:1",
+      "brand-strong/canvas": "5.79:1",
       "accent/canvas": "4.60:1",
-      "accent/surface": "4.45:1",
+      "accent/surface": "4.43:1",
       "on-accent/accent": "4.60:1",
-      "canvas/brand": "8.50:1",
-      "line/canvas": "1.39:1",
-      "line-strong/canvas": "3.01:1",
-      "line-strong/surface": "2.90:1"
+      "canvas/brand": "7.27:1",
+      "line/canvas": "1.38:1",
+      "line-strong/canvas": "3.33:1",
+      "line-strong/surface": "3.21:1"
     },
     "light": {
       "ink/canvas": "17.30:1",
-      "ink-muted/canvas": "6.64:1",
-      "brand/canvas": "7.45:1",
+      "ink-muted/canvas": "6.91:1",
+      "brand/canvas": "8.32:1",
       "accent/canvas": "5.36:1",
       "line/canvas": "1.29:1",
-      "line-strong/canvas": "3.03:1"
+      "line-strong/canvas": "3.18:1"
     }
   },
   "scene": {
-    "note": "Colores de escenas animadas (fondos). NO son colores de texto ni de control: su contraste no aplica a WCAG de texto. Derivados del kit y de los degradados del isotipo.",
+    "note": "Colores de escenas animadas (fondos). NO son colores de texto ni de control: su contraste no aplica a WCAG de texto. Derivados del kit.",
     "dark": {
-      "sky-top": "#2A1533",
-      "horizon-light": "#8A4F9E",
-      "moon": "#CE97EB"
+      "sky-top": "#151140",
+      "horizon-light": "#554EBC",
+      "moon": "#A28FFF"
     },
-    "glass-over-sky": "#180F1F9E"
+    "glass-over-sky": "#160F269E"
   }
 }
