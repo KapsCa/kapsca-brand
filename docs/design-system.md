@@ -4,7 +4,7 @@ Este documento es la **capa de sistema** del kit de marca. No reemplaza nada: se
 
 | Archivo | Responde |
 |---|---|
-| `tokens.json` | Qué colores existen y cuánto contrastan (auditado 2026-11-06) |
+| `tokens.json` | Qué colores existen y cuánto contrastan (auditado 2026-12-08) |
 | `brand-guide.md` | Qué asset se usa dónde y qué no se hace con el logo |
 | `design-system.md` | **Cómo se construye una interfaz**: tipografía, espacio, radio, elevación, movimiento, componentes y estados |
 | `tokens.extended.json` | Los grupos nuevos, en formato consumible. Se compone con `tokens.json` (`$extends`), no lo duplica |
@@ -15,7 +15,7 @@ Las medidas de este documento son **calculadas, no estimadas**: contraste WCAG 2
 
 ## 1. Principios
 
-1. **Violeta es marca, rojo es tensión.** `brand` (`#CE97EB`) señala lo accionable y lo elegido. `accent` (`#E5384F`) señala error, alerta y destrucción. Nunca se usan como sinónimos.
+1. **Violeta es marca, rojo es tensión.** `brand` (`#A28FFF`) señala lo accionable y lo elegido. `accent` (`#E5384F`) señala error, alerta y destrucción. Nunca se usan como sinónimos.
 2. **Oscuro por defecto, claro por decisión.** El tema se elige con `data-theme` explícito, jamás con `prefers-color-scheme`.
 3. **El sistema se lee a 13 px.** Toda decisión tipográfica y de color se juzga en el tamaño en que la gente realmente lee, no en la portada.
 4. **Nada decorativo compite con el contenido.** Escenas, vidrio y movimiento viven al fondo y bajan de intensidad en el centro.
@@ -30,39 +30,40 @@ Las medidas de este documento son **calculadas, no estimadas**: contraste WCAG 2
 | Rol | Token | Valor | Contraste medido | Uso |
 |---|---|---|---|---|
 | Fondo de app | `canvas` | `#0D0E12` | — | Todo lo que no es superficie |
-| Panel / tarjeta | `surface` | `#180F1F` | ink 15.53:1 | Contenedores de primer nivel |
-| Superficie elevada | `surface-raised` | `#2A1333` | ink 14.12:1 | Filas seleccionadas, popovers, código |
-| Marca | `brand` | `#CE97EB` | 8.50:1 sobre canvas | Texto de enlace, iconos activos, foco, botón primario |
-| Marca fuerte | `brand-strong` | `#B26FE0` | 5.73:1 | Hover del primario, énfasis secundario, `info` |
-| Marca profunda | `brand-deep` | `#510056` | — | **Superficies**, nunca texto: rellenos y degradados |
-| Tensión | `accent` | `#E5384F` | 4.60:1 canvas / 4.45:1 surface | Relleno de destructivo, iconos de error, bordes de alerta |
+| Panel / tarjeta | `surface` | `#160F26` | ink 15.48:1 | Contenedores de primer nivel |
+| Superficie elevada | `surface-raised` | `#1C1646` | ink 13.97:1 | Filas seleccionadas, popovers, código |
+| Marca | `brand` | `#A28FFF` | 7.27:1 sobre canvas | Texto de enlace, iconos activos, foco, botón primario |
+| Marca fuerte | `brand-strong` | `#8A7AFF` | 5.79:1 | Hover del primario, énfasis secundario, `info` |
+| Marca profunda | `brand-deep` | `#281268` | — | **Superficies**, nunca texto: rellenos y degradados |
+| Tensión | `accent` | `#E5384F` | 4.60:1 canvas / 4.43:1 surface | Relleno de destructivo, iconos de error, bordes de alerta |
 | Texto | `ink` | `#ECE9F2` | 16.08:1 | Texto principal |
-| Texto secundario | `ink-muted` | `#8F8A9F` | 5.79:1 canvas / 5.56:1 surface | Labels, placeholders, metadatos |
-| Línea decorativa | `line` | `#3A2445` | **1.39:1** | **Sólo** separadores y bordes no significativos |
-| Línea interactiva | `line-interactive` | `#7C6B86` | 3.82:1 surface / 3.47:1 raised | Bordes de input, checkbox, radio, tarjeta clickeable |
+| Texto secundario | `ink-muted` | `#9490AE` | 6.30:1 canvas / 6.07:1 surface | Labels, placeholders, metadatos |
+| Línea decorativa | `line` | `#2D2650` | **1.38:1** | **Sólo** separadores y bordes no significativos |
+| Línea interactiva | `line-interactive` | `#7772AC` | 4.23:1 surface / 3.82:1 raised | Bordes de input, checkbox, radio, tarjeta clickeable |
 | Tinta sobre accent | `on-accent` | `#0D0E12` | 4.60:1 | Texto sobre un relleno `accent` |
 
-### 2.2 Estados semánticos (nuevos en esta versión)
+### 2.2 Estados semánticos
 
 | Estado | Dark | Contraste | Light | Contraste |
 |---|---|---|---|---|
 | `success` | `#4FD1A5` | 10.10:1 | `#1F7A5C` | 5.05:1 |
 | `warning` | `#F0B94E` | 10.80:1 | `#8A5A00` | 5.70:1 |
-| `info` | `#B26FE0` | 5.73:1 | `#7A2E9E` | 7.45:1 |
+| `info` | `#8A7AFF` | 5.79:1 | `#4A35B0` | 8.32:1 |
 | `danger` (relleno) | `#E5384F` | 4.60:1 | `#C42B40` | 5.36:1 |
-| `danger-text` (texto) | `#F3657A` | 6.39:1 | `#C42B40` | 5.36:1 |
-| `focus` (anillo) | `#CE97EB` | 8.21:1 | `#7A2E9E` | 7.45:1 |
+| `danger-text` (texto) | `#F3657A` | 6.15:1 | `#C42B40` | 5.36:1 |
+| `focus` (anillo) | `#A28FFF` | 7.00:1 | `#4A35B0` | 8.32:1 |
 | `disabled` | `#ECE9F261` | — | `#1B142061` | — |
 
-### 2.3 Dos defectos del kit actual, corregidos acá
+### 2.3 Dos defectos del kit que este sistema corrige
 
-1. **`line` no sirve para bordes interactivos.** `#3A2445` sobre `#0D0E12` da **1.39:1**, muy por debajo del 3:1 que exige WCAG 1.4.11 para límites de controles. Un input con borde `line` es invisible para mucha gente. Por eso existe **`line-interactive`** (`#7C6B86`, 3.82:1 sobre surface): es el borde de todo lo que se puede tocar.
-2. **`accent` como texto de error queda corto.** `#E5384F` sobre `surface` da **4.45:1**: no llega a AA para texto normal. Para texto de error se usa **`danger-text`** (`#F3657A`, 6.17:1 sobre surface). `accent` queda para rellenos e iconos, donde rige la regla de 3:1.
+1. **`line` no sirve para bordes interactivos.** `#2D2650` sobre `#0D0E12` da **1.38:1**, muy por debajo del 3:1 que exige WCAG 1.4.11 para límites de controles. Un input con borde `line` es invisible para mucha gente. Por eso existe **`line-interactive`** (`#7772AC`, 4.23:1 sobre surface): es el borde de todo lo que se puede tocar.
+2. **`accent` como texto de error queda corto.** `#E5384F` sobre `surface` da **4.43:1**: no llega a AA para texto normal. Para texto de error se usa **`danger-text`** (`#F3657A`, 6.15:1 sobre surface). `accent` queda para rellenos e iconos, donde rige la regla de 3:1.
 
 ### 2.4 Reglas heredadas (verificadas, siguen vigentes)
 
-- `#CE97EB` sobre blanco = **2.26:1**: en modo claro el violeta de marca **no** se usa como texto; se usa `#7A2E9E`.
-- `#E5384F` sobre `#CE97EB` = **1.85:1**: nunca rojo sobre violeta claro.
+- `#A28FFF` (brand) sobre blanco = **2.66:1**: en modo claro el violeta de marca **no** se usa como texto; se usa `#4A35B0` (8.32:1).
+- `#E5384F` sobre `#A28FFF` = **1.58:1**: nunca rojo sobre violeta claro.
+
 
 ---
 
@@ -220,7 +221,7 @@ Números y tokens en `mono` y alineados a la derecha.
 
 ### 8.7 Foco (transversal)
 
-Anillo de **2 px en `focus`** con **2 px de separación** (`outline-offset: 2px`). En superficies claras, mismo anillo en `#7A2E9E`.
+Anillo de **2 px en `focus`** con **2 px de separación** (`outline-offset: 2px`). En superficies claras, mismo anillo en `#4A35B0`.
 El foco **siempre** es visible con teclado y nunca se elimina con `outline: none` sin reemplazo. Área mínima de toque: 44×44.
 
 ### 8.8 Diálogo y aviso
@@ -271,23 +272,23 @@ El color **nunca** es el único portador de significado. Todo estado lleva texto
 |---|---|
 | `bg` | `canvas` `#0D0E12` |
 | `text` | `ink` `#ECE9F2` |
-| `accent` | `brand` `#CE97EB` |
-| `muted` | `ink-muted` |
-| `border` | `line` (decorativo, lo que la app dibuja entre paneles) |
+| `accent` | `brand` `#A28FFF` |
+| `muted` | `ink-muted` `#9490AE` |
+| `border` | `line` `#2D2650` (decorativo, lo que la app dibuja entre paneles) |
 | `error` | `accent` `#E5384F` |
-| `warning` | `warning` |
-| `success` | `success` |
-| `selectedBg` | `surface-raised` |
-| `userMessageBg` | `surface` |
+| `warning` | `warning` `#F0B94E` |
+| `success` | `success` `#4FD1A5` |
+| `selectedBg` | `surface-raised` `#1C1646` |
+| `userMessageBg` | `surface` `#160F26` |
 
 Paleta de la escena (mar y noche), derivada del kit:
 
 | Elemento | Color |
 |---|---|
-| Cielo | `canvas` → `surface` → `scene.sky-top` `#2A1533` |
-| Banco de luz en el horizonte | `scene.horizon-light` `#8A4F9E` |
+| Cielo | `canvas` → `surface` → `scene.sky-top` `#151140` |
+| Banco de luz en el horizonte | `scene.horizon-light` `#554EBC` |
 | Agua profunda | `canvas` |
-| Luna | `scene.moon` = `brand` `#CE97EB` |
+| Luna | `scene.moon` = `brand` `#A28FFF` |
 | Casco del barco | `surface` |
 | Vela | `surface-raised` |
 | Banderín y ojo del monstruo | `accent` |
@@ -311,8 +312,8 @@ const hex=h=>{h=h.replace("#","");return [0,2,4].map(i=>parseInt(h.substr(i,2),1
 const lin=c=>c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);
 const L=h=>{const [r,g,b]=hex(h).map(lin);return 0.2126*r+0.7152*g+0.0722*b};
 const cr=(a,b)=>{const l1=L(a),l2=L(b),hi=Math.max(l1,l2),lo=Math.min(l1,l2);return ((hi+0.05)/(lo+0.05)).toFixed(2)};
-console.log("danger-text/surface", cr("#F3657A","#180F1F"));
-console.log("line-interactive/surface", cr("#7C6B86","#180F1F"));
+console.log("danger-text/surface", cr("#F3657A","#160F26"));
+console.log("line-interactive/surface", cr("#7772AC","#160F26"));
 console.log("ink/canvas", cr("#ECE9F2","#0D0E12"));'
 ```
 

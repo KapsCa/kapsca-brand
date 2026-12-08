@@ -13,9 +13,9 @@
 <p><strong>La fuente unica de la marca: logos, banners, favicons y una paleta con contraste medido.</strong></p>
 
 <p>
-<img alt="Version" src="https://img.shields.io/badge/Version-v0.2.0-E5384F?style=for-the-badge&labelColor=180F1F" />
-<img alt="Assets" src="https://img.shields.io/badge/Assets-22-D7A0B8?style=for-the-badge&labelColor=180F1F" />
-<img alt="Licencia" src="https://img.shields.io/badge/Licencia-propietaria-D7A0B8?style=for-the-badge&labelColor=180F1F" />
+<img alt="Version" src="https://img.shields.io/badge/Version-v0.2.0-E5384F?style=for-the-badge&labelColor=160F26" />
+<img alt="Assets" src="https://img.shields.io/badge/Assets-22-8A7AFF?style=for-the-badge&labelColor=160F26" />
+<img alt="Licencia" src="https://img.shields.io/badge/Licencia-propietaria-8A7AFF?style=for-the-badge&labelColor=160F26" />
 </p>
 
 <p>
@@ -61,16 +61,23 @@ a ojo.
 | Token | Dark | Light | Rol |
 |---|---|---|---|
 | `canvas` | `#0D0E12` | `#FBFAFD` | fondo de pagina |
-| `surface` | `#180F1F` | `#FFFFFF` | panel y tarjeta |
-| `brand` | `#CE97EB` | `#7A2E9E` | violeta de marca: texto, iconos, enlaces |
-| `brand-strong` | `#B26FE0` | `#63238A` | hover y estado activo |
+| `surface` | `#160F26` | `#FFFFFF` | panel y tarjeta |
+| `surface-raised` | `#1C1646` | `#F2F0FA` | superficie elevada: filas, popovers, codigo |
+| `brand` | `#A28FFF` | `#4A35B0` | violeta de marca: texto, iconos, enlaces |
+| `brand-strong` | `#8A7AFF` | `#3E2B9B` | hover y estado activo |
 | `accent` | `#E5384F` | `#C42B40` | tension: error, alerta, destructivo |
 | `ink` | `#ECE9F2` | `#1B1420` | texto principal |
+| `ink-muted` | `#9490AE` | `#585471` | texto secundario |
+| `line` | `#2D2650` | `#E0DCF0` | separadores: nunca borde de control |
 
 Dos reglas que surgieron de medir:
 
-1. `#CE97EB` sobre blanco da 2.26:1. En modo claro el violeta de marca no sirve como texto: se usa `#7A2E9E`.
-2. `#E5384F` sobre `#CE97EB` da 1.85:1. El rojo nunca se apoya sobre el violeta claro.
+1. `#A28FFF` sobre blanco da 2.66:1. En modo claro el violeta de marca no sirve como texto: se usa `#4A35B0` (8.32:1).
+2. `#E5384F` sobre `#A28FFF` da 1.58:1. El rojo nunca se apoya sobre el violeta claro.
+
+Nota de version: la paleta vive ahora en la familia indigo/violeta-azul (matiz 244-258 grados). El kit v1
+estaba en 276-297, del lado rosa del violeta. El movimiento medido es de ~20 dE en `brand` y ~31 dE en
+`brand-strong`; ningun contraste quedo por debajo de su umbral.
 
 ## Design system
 
