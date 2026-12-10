@@ -13,7 +13,7 @@
 <p><strong>La fuente unica de la marca: logos, banners, favicons y una paleta con contraste medido.</strong></p>
 
 <p>
-<img alt="Version" src="https://img.shields.io/badge/Version-v0.2.0-E5384F?style=for-the-badge&labelColor=160F26" />
+<img alt="Version" src="https://img.shields.io/badge/Version-v1.0.0-E5384F?style=for-the-badge&labelColor=160F26" />
 <img alt="Assets" src="https://img.shields.io/badge/Assets-22-8A7AFF?style=for-the-badge&labelColor=160F26" />
 <img alt="Licencia" src="https://img.shields.io/badge/Licencia-propietaria-8A7AFF?style=for-the-badge&labelColor=160F26" />
 </p>
@@ -123,6 +123,11 @@ idempotente:
 
 Los repositorios nuevos lo reciben automaticamente desde `repo-bootstrap`
 ([kkapsca-skills](https://github.com/KapsCa/kkapsca-skills)), que copia el bundle del pipeline.
+
+<img width="100%" alt="Tablero de tokens KapsCa: roles de color con su contraste medido, escala tipografica, espacio, radios, elevacion, movimiento y especimenes de componentes, en dark y light" src="docs/design-tokens.svg" />
+
+Ese tablero no se dibuja: lo genera `npm run tokens:build` desde `tokens/`. Si un valor cambia, cambia la imagen
+en el mismo commit, y la CI falla si el versionado difiere de lo que produce el generador.
 
 ## Tokens
 

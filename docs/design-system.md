@@ -30,6 +30,11 @@ Las medidas de este documento son **calculadas, no estimadas**: contraste WCAG 2
 
 ### 2.1 Roles (dark, el tema por defecto)
 
+![Tablero de tokens: cada rol sobre su superficie con el contraste medido, la escala tipográfica, el espacio, los radios, la elevación, el movimiento y los especímenes de componentes](design-tokens.svg)
+
+El tablero (`design-tokens.svg`) se genera desde los mismos tokens: no es un mockup y no se edita a mano.
+
+
 | Rol | Token | Valor | Contraste medido | Uso |
 |---|---|---|---|---|
 | Fondo de app | `canvas` | `#0D0E12` | — | Todo lo que no es superficie |
