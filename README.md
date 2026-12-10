@@ -91,7 +91,7 @@ tipografia, espacio, radios, elevacion, movimiento, componentes y estados.
 | `docs/tokens.css` | Custom properties listas para consumir. **Generado** desde `tokens/`: no se edita a mano |
 | `docs/design-tokens.svg` | El tablero visual del sistema, generado desde los mismos tokens |
 | `docs/consume/` | Cómo se consume: web, mobile, TV, herramientas de diseño y cualquier runtime |
-| `docs/preview.html` | Preview interactivo: una pantalla de app armada sólo con los tokens, con cambio de tema. Abrila en el navegador (GitHub la muestra como código) |
+| `docs/preview.html` | Una pantalla de app armada sólo con los tokens, con cambio de tema ([preview](#preview)) |
 | `docs/token-versioning.md` | SemVer, deprecación y migraciones |
 
 Dos defectos del kit que el sistema corrige, medidos:
@@ -102,6 +102,28 @@ Dos defectos del kit que el sistema corrige, medidos:
 Regla de composicion: el PNG `-dark` tiene el fondo `#0D0E12` horneado y solo va en contextos de ese color
 (avatares, social preview, fondos propios). En un README de GitHub se usa el transparente, o el monocromo
 para modo claro.
+
+## Preview
+
+`docs/preview.html` es una pantalla de app armada **sólo con los tokens**: sidebar, métricas, botones en sus
+cuatro variantes, tabla con chips de estado, formulario con un error de verdad —texto que dice qué pasó y qué
+hacer— y los bloques de vacío, cargando y error. Sin build, sin framework y sin un solo color escrito a mano:
+linkea `tokens.css` y usa las custom properties.
+
+Responde la pregunta que una tabla de tokens no contesta: **cómo se ve la marca cuando alguien construye una
+pantalla con ella**. El tablero (`docs/design-tokens.svg`) y esta página son las dos vistas del mismo sistema;
+el tablero es la referencia de valores, la página es la prueba de uso.
+
+GitHub muestra el archivo como código, así que se abre en el navegador:
+
+```bash
+cd docs
+python3 -m http.server 8080
+# http://localhost:8080/preview.html
+```
+
+El botón de arriba a la derecha cambia entre dark y light: la elección se guarda y **no** sigue al sistema
+operativo, como manda el contrato del kit.
 
 ## Consumo
 
