@@ -1,0 +1,29 @@
+name: tokens
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      # v7.0.1, pinned by full SHA (same pin as the security and dist workflows).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # El generador no tiene dependencias: usa el Node del runner en vez de sumar una acción más.
+      - name: Node version
+        run: node --version
+
+      - name: Contrato de tokens (alias, contraste AA, emisores, prosa)
+        run: npm test
+
+      - name: Los artefactos versionados coinciden con la fuente
+        run: npm run tokens:check
+
+      - name: El árbol queda limpio después de verificar
+        run: git diff --exit-code
