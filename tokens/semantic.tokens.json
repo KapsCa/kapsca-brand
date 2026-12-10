@@ -1,0 +1,68 @@
+{
+  "$description": "Tokens semánticos del kit KapsCa. Son idénticos en todos los modos: sólo cambian las primitivas a las que apuntan. Una vista o una app consume estas rutas, nunca color.raw.*.",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "canvas": { "$value": "{color.raw.canvas}", "$description": "Fondo de app: todo lo que no es superficie." },
+      "panel": { "$value": "{color.raw.surface}", "$description": "Panel o tarjeta de primer nivel." },
+      "raised": { "$value": "{color.raw.surface-raised}", "$description": "Filas seleccionadas, popovers, código." },
+      "sunken": { "$value": "{color.raw.surface-sunken}", "$description": "Sólo light: hueco dentro de un panel." },
+      "scrim": { "$value": "{color.raw.scrim}", "$description": "Velo detrás de un diálogo." }
+    },
+    "text": {
+      "$type": "color",
+      "strong": { "$value": "{color.raw.ink}", "$description": "Texto principal." },
+      "muted": { "$value": "{color.raw.ink-muted}", "$description": "Labels, placeholders, metadatos." }
+    },
+    "brand": {
+      "$type": "color",
+      "base": { "$value": "{color.raw.brand}", "$description": "Lo accionable y lo elegido." },
+      "strong": { "$value": "{color.raw.brand-strong}", "$description": "Hover del primario." },
+      "deep": { "$value": "{color.raw.brand-deep}", "$description": "Sólo dark, sólo superficie: nunca texto." },
+      "on": { "$value": "{color.raw.on-accent}", "$description": "Tinta sobre un relleno de marca o de acento." }
+    },
+    "accent": {
+      "$type": "color",
+      "base": { "$value": "{color.raw.accent}", "$description": "Tensión: error, alerta, destructivo." }
+    },
+    "state": {
+      "$type": "color",
+      "success": { "$value": "{color.raw.success}" },
+      "success-text": { "$value": "{color.raw.success-text}" },
+      "warning": { "$value": "{color.raw.warning}" },
+      "warning-text": { "$value": "{color.raw.warning-text}" },
+      "info": { "$value": "{color.raw.info}" },
+      "info-text": { "$value": "{color.raw.info-text}" },
+      "danger": { "$value": "{color.raw.danger}" },
+      "danger-text": { "$value": "{color.raw.danger-text}" },
+      "focus": { "$value": "{color.raw.focus}" },
+      "disabled": { "$value": "{color.raw.disabled}" }
+    },
+    "border": {
+      "$type": "color",
+      "decorative": { "$value": "{color.raw.line}", "$description": "Sólo separadores: nunca el borde de un control." },
+      "interactive": { "$value": "{color.raw.line-interactive}", "$description": "Borde de todo lo que se puede tocar." },
+      "strong": { "$value": "{color.raw.line-strong}" }
+    },
+    "scene": {
+      "$type": "color",
+      "sky-top": { "$value": "{color.raw.scene-sky-top}" },
+      "horizon-light": { "$value": "{color.raw.scene-horizon-light}" },
+      "moon": { "$value": "{color.raw.scene-moon}" }
+    },
+    "glass": {
+      "$type": "color",
+      "surface": { "$value": "{color.raw.glass-surface}", "$description": "Sólo dark: superficie translúcida sobre escena." },
+      "border": { "$value": "{color.border.decorative}" }
+    }
+  },
+  "glass": {
+    "blur": { "$type": "dimension", "$value": "{effect.raw.glass-blur}", "$description": "Sólo dark: desenfoque del vidrio." }
+  },
+  "elevation": {
+    "e0": { "$type": "shadow", "$value": "{shadow.raw.e0}" },
+    "e1": { "$type": "shadow", "$value": "{shadow.raw.e1}" },
+    "e2": { "$type": "shadow", "$value": "{shadow.raw.e2}" },
+    "e3": { "$type": "shadow", "$value": "{shadow.raw.e3}" }
+  }
+}

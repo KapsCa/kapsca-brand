@@ -1,0 +1,110 @@
+{
+  "$extensions": {
+    "com.kapsca.mode": "dark",
+    "com.kapsca.audited": "2026-12-08"
+  },
+  "$description": "Primitivas del modo dark. Los tokens semánticos de tokens/semantic.tokens.json apuntan acá; ninguna vista consume estas rutas directamente.",
+  "color": {
+    "$type": "color",
+    "raw": {
+      "canvas": { "$value": "#0D0E12" },
+      "surface": { "$value": "#160F26" },
+      "surface-raised": { "$value": "#1C1646" },
+      "brand": { "$value": "#A28FFF" },
+      "brand-strong": { "$value": "#8A7AFF" },
+      "brand-deep": { "$value": "#281268" },
+      "accent": { "$value": "#E5384F" },
+      "ink": { "$value": "#ECE9F2" },
+      "ink-muted": { "$value": "#9490AE" },
+      "line": { "$value": "#2D2650" },
+      "line-strong": { "$value": "#656090" },
+      "on-accent": { "$value": "#0D0E12" },
+      "scrim": { "$value": "#0D0E12B8" },
+      "success": { "$value": "#4FD1A5" },
+      "success-text": { "$value": "#4FD1A5" },
+      "warning": { "$value": "#F0B94E" },
+      "warning-text": { "$value": "#F0B94E" },
+      "info": { "$value": "#8A7AFF" },
+      "info-text": { "$value": "#8A7AFF" },
+      "danger": { "$value": "#E5384F" },
+      "danger-text": { "$value": "#F3657A" },
+      "focus": { "$value": "#A28FFF" },
+      "line-interactive": { "$value": "#7772AC" },
+      "disabled": { "$value": "#ECE9F261" },
+      "scene-sky-top": { "$value": "#151140" },
+      "scene-horizon-light": { "$value": "#554EBC" },
+      "scene-moon": { "$value": "#A28FFF" },
+      "glass-surface": { "$value": "#180F1F9E" }
+    }
+  },
+  "effect": {
+    "raw": {
+      "glass-blur": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "Desenfoque del vidrio. Sólo sobre escena animada, nunca sobre texto largo."
+      }
+    }
+  },
+  "shadow": {
+    "raw": {
+      "e0": {
+        "$type": "string",
+        "$value": "none",
+        "$description": "e0 no proyecta sombra: la elevación se lee por superficie."
+      },
+      "e1": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#0D0E12CC",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "0px"
+          },
+          {
+            "color": "#FFFFFF08",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "0px",
+            "spread": "0px",
+            "inset": true
+          }
+        ]
+      },
+      "e2": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#00000059",
+            "offsetX": "0px",
+            "offsetY": "8px",
+            "blur": "24px",
+            "spread": "0px"
+          },
+          {
+            "color": "#FFFFFF0A",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "0px",
+            "spread": "0px",
+            "inset": true
+          }
+        ]
+      },
+      "e3": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#00000073",
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "64px",
+            "spread": "0px"
+          }
+        ]
+      }
+    }
+  }
+}

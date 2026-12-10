@@ -1,0 +1,223 @@
+{
+  "$description": "Escalas del kit: tipografía, espacio, radios, bordes, movimiento, layout y tamaño de objetivo táctil. No dependen del modo.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": ["Times New Roman", "Times", "Liberation Serif", "serif"],
+        "$description": "Titulares y cifras de impacto. Nunca por debajo de 21 px."
+      },
+      "ui": {
+        "$value": ["ui-sans-serif", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        "$description": "Todo el texto de interfaz."
+      },
+      "mono": {
+        "$value": ["JetBrains Mono", "ui-monospace", "Cascadia Code", "Consolas", "monospace"],
+        "$description": "Código, tokens, hex, IDs y columnas numéricas."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    },
+    "size": {
+      "$type": "dimension",
+      "display-xl": { "$value": "48px" },
+      "display": { "$value": "36px" },
+      "h1": { "$value": "28px" },
+      "h2": { "$value": "21px" },
+      "h3": { "$value": "17px" },
+      "body-lg": { "$value": "15px" },
+      "body": { "$value": "13px" },
+      "caption": { "$value": "12px" },
+      "eyebrow": { "$value": "11px" },
+      "code": { "$value": "12px" }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "display-xl": { "$value": 1.05 },
+      "display": { "$value": 1.1 },
+      "h1": { "$value": 1.15 },
+      "h2": { "$value": 1.25 },
+      "h3": { "$value": 1.35 },
+      "body-lg": { "$value": 1.55 },
+      "body": { "$value": 1.55 },
+      "caption": { "$value": 1.45 },
+      "eyebrow": { "$value": 1.2 },
+      "code": { "$value": 1.5 }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "display-xl": { "$value": "-0.02em" },
+      "display": { "$value": "-0.015em" },
+      "h1": { "$value": "-0.01em" },
+      "h2": { "$value": "-0.005em" },
+      "h3": { "$value": "0em" },
+      "body-lg": { "$value": "0em" },
+      "body": { "$value": "0em" },
+      "caption": { "$value": "0em" },
+      "eyebrow": { "$value": "0.12em", "$description": "Acompaña a text-transform: uppercase." },
+      "code": { "$value": "0em" }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "display-xl": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.display-xl}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.display-xl}",
+        "lineHeight": "{font.lineHeight.display-xl}"
+      }
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.display}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.display}",
+        "lineHeight": "{font.lineHeight.display}"
+      }
+    },
+    "h1": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.h1}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{font.tracking.h1}",
+        "lineHeight": "{font.lineHeight.h1}"
+      }
+    },
+    "h2": {
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.h2}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{font.tracking.h2}",
+        "lineHeight": "{font.lineHeight.h2}"
+      }
+    },
+    "h3": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "{font.size.h3}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.h3}",
+        "lineHeight": "{font.lineHeight.h3}"
+      }
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "{font.size.body-lg}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.body-lg}",
+        "lineHeight": "{font.lineHeight.body-lg}"
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "{font.size.body}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.body}",
+        "lineHeight": "{font.lineHeight.body}"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "{font.size.caption}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.caption}",
+        "lineHeight": "{font.lineHeight.caption}"
+      }
+    },
+    "eyebrow": {
+      "$value": {
+        "fontFamily": "{font.family.ui}",
+        "fontSize": "{font.size.eyebrow}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.eyebrow}",
+        "lineHeight": "{font.lineHeight.eyebrow}"
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.code}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.code}",
+        "lineHeight": "{font.lineHeight.code}"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "half": { "$value": "2px", "$description": "El hairline de 2 px: la única excepción a la base 4." },
+    "0": { "$value": "0px" },
+    "1": { "$value": "4px" },
+    "2": { "$value": "8px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "6": { "$value": "24px" },
+    "8": { "$value": "32px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" },
+    "24": { "$value": "96px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "hairline": { "$value": "2px" },
+    "sm": { "$value": "6px" },
+    "md": { "$value": "8px" },
+    "lg": { "$value": "12px" },
+    "xl": { "$value": "16px" },
+    "pill": { "$value": "999px" }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "hairline": { "$value": "1px" },
+      "strong": { "$value": "1.5px", "$description": "Sólo el indicador de un tab activo." }
+    }
+  },
+  "size": {
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Área mínima de toque, en cualquier plataforma táctil o de control remoto."
+    }
+  },
+  "layout": {
+    "breakpoint": {
+      "$type": "dimension",
+      "sm": { "$value": "480px", "$description": "Móvil vertical." },
+      "md": { "$value": "768px", "$description": "Tablet vertical: una columna angosta." },
+      "lg": { "$value": "1024px", "$description": "Desktop chico: barra lateral compacta." },
+      "xl": { "$value": "1440px", "$description": "Desktop: layout completo." },
+      "tv": { "$value": "1920px", "$description": "10-foot UI: densidad baja, foco visible a 3 m." }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": "90ms", "$description": "Feedback de presión y cambio de estado." },
+      "fast": { "$value": "160ms", "$description": "Hover, focus, tooltips." },
+      "base": { "$value": "240ms", "$description": "Apertura de menús y popovers." },
+      "slow": { "$value": "400ms", "$description": "Diálogos y transiciones de vista. Techo de la interfaz." },
+      "ambient": { "$value": "900ms", "$description": "Fondos y escenas. Nunca interfaz." }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": { "$value": [0.2, 0.8, 0.2, 1] },
+      "decelerate": { "$value": [0, 0, 0.2, 1] },
+      "accelerate": { "$value": [0.4, 0, 1, 1] },
+      "spring": { "$value": [0.34, 1.4, 0.36, 1], "$description": "Sólo elementos que llegan." }
+    }
+  }
+}
