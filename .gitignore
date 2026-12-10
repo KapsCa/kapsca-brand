@@ -64,3 +64,6 @@ claves-de-acceso*
 *.sql.gz
 *.dump
 *.bak
+
+# Documento de trabajo ODD: vive local, no en el repo
+/odd/
