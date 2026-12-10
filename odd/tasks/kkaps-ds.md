@@ -100,3 +100,7 @@ remoción sólo en major; nota de migración cuando el consumidor tiene que toca
 | T7 | `docs/consume/{README,web,mobile,tv,design-tools}.md` — `5d45c60` |
 | T8 | `skills/kkaps-ds/{SKILL,references/roles,references/checklist}.md` — `8d33237` |
 | T9 | `README.md`, `docs/design-system.md`, `docs/brand-guide.md`, `docs/token-versioning.md` — `52cdaa9` |
+
+**D5** — Revisión nativa: el candidato completo excedía `lens_context_budget_exceeded`, así que se evaluó por slices. El slice de fuente quedó en riesgo medio y sin revisión debida; el slice de CI fue **aprobado** por las lentes risk y reliability, con tres hallazgos no bloqueantes (fork PR ejecutando scripts, `git diff --exit-code` que no ve untracked, runner mutable). Se corrigió el segundo y se documentaron el primero y el tercero.
+
+**D6** — Verificación independiente (`flutter analyze` incluido) encontró diez defectos: dos APIs inventadas en `mobile.md`, un ratio mal rotulado, un asset inexistente en el brand-guide, el retiro no compensado de `tokens.extended.json`, el tablero sin especímenes ni matriz por par, headers faltantes, hexes orchid en `sot-flow.svg`, la afirmación del gate más amplia que el gate, y `duration-fast` ofrecido como utilidad de Tailwind. Todos corregidos en el commit de cierre.

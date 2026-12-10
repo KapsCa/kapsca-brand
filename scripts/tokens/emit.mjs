@@ -203,9 +203,13 @@ export function emitTailwind(dark, light) {
 
 // ------------------------------------------------------------------ TypeScript
 
-function scaleTree(resolved) {
+function scaleTree(resolved, includeTypography = false) {
   const tree = {};
-  for (const t of scaleEntries(resolved)) {
+  for (const t of resolved.values()) {
+    if (t.path.startsWith('color.') || t.path.startsWith('shadow.')) continue;
+    const isTypography = t.path.startsWith('typography.');
+    if (isTypography && !includeTypography) continue;
+    if (!isTypography && !cssVarName(t.path)) continue;
     const parts = t.path.split('.');
     let node = tree;
     for (const seg of parts.slice(0, -1)) node = node[seg] ??= {};
@@ -235,7 +239,7 @@ ${colorBlock(light)}
 } as const;
 
 /** Escalas compartidas por todos los modos. Los campos están en las unidades del destino. */
-export const scales = ${JSON.stringify(scaleTree(dark), null, 2)} as const;
+export const scales = ${JSON.stringify(scaleTree(dark, true), null, 2)} as const;
 
 export type ThemeMode = keyof typeof themes;
 export type ColorRole = keyof (typeof themes)['dark']['color'];
@@ -556,7 +560,7 @@ export function emitOklch(dark, light) {
     }
     return out;
   };
-  return `${JSON.stringify({ dark: block(dark), light: block(light) }, null, 2)}\n`;
+  return `${JSON.stringify({ $description: HEADER(), dark: block(dark), light: block(light) }, null, 2)}\n`;
 }
 
 // ------------------------------------------------------------------ legado
@@ -573,6 +577,7 @@ export function emitLegacyTokens(dark, light) {
   };
   return `${JSON.stringify(
     {
+      $description: HEADER(),
       dark: map(dark),
       light: map(light),
       meta: {
@@ -581,6 +586,75 @@ export function emitLegacyTokens(dark, light) {
         method: 'WCAG 2.x contrast (relative luminance), computed per pair',
         source: 'tokens/*.tokens.json (DTCG 2025.10)',
         note: 'Vista de compatibilidad. La fuente de verdad es tokens/ y el artefacto interoperable es dist/tokens/dtcg/.',
+      },
+    },
+    null,
+    2,
+  )}\n`;
+}
+
+// ------------------------------------------------------------------ legado extendido
+
+/** Vista de compatibilidad con la forma que tenía docs/tokens.extended.json en la 1.x. */
+export function emitLegacyExtended(dark, light) {
+  const get = (map, path) => map.get(path)?.value;
+  const group = (map, prefix) =>
+    Object.fromEntries(
+      [...map.values()]
+        .filter((t) => t.path.startsWith(prefix))
+        .map((t) => [t.path.slice(prefix.length), t.value]),
+    );
+  const steps = [...dark.values()].filter((t) => t.path.startsWith('typography.'));
+  const shadows = (map) =>
+    Object.fromEntries(['e0', 'e1', 'e2', 'e3'].map((e) => [e, { shadow: shadowToCss(get(map, `elevation.${e}`)) }]));
+  return `${JSON.stringify(
+    {
+      $description: HEADER(),
+      $extends: './tokens.json',
+      meta: {
+        version: '2.0.0',
+        generated: true,
+        source: 'tokens/*.tokens.json (DTCG 2025.10)',
+        note: 'Vista de compatibilidad con la 1.x. La fuente es tokens/; ver docs/token-versioning.md.',
+      },
+      typography: {
+        family: group(dark, 'font.family.'),
+        weight: group(dark, 'font.weight.'),
+        usage: {
+          display: 'Titulares y números de impacto. Nunca por debajo de 21 px.',
+          ui: 'Todo el texto de interfaz, cuerpo, labels, botones y tablas.',
+          mono: 'Código, tokens, valores hex, IDs y columnas numéricas.',
+        },
+        scale: Object.fromEntries(
+          steps.map((t) => [
+            t.path.replace('typography.', ''),
+            { size: Number.parseFloat(t.value.fontSize), line: t.value.lineHeight, tracking: t.value.letterSpacing },
+          ]),
+        ),
+      },
+      space: { ...group(dark, 'space.'), note: 'Base 4. Todo espaciado es múltiplo de 4 salvo el hairline de 2 px.' },
+      radius: group(dark, 'radius.'),
+      border: {
+        width: group(dark, 'border.width.'),
+        note: 'Bordes de 1 px siempre; 1.5 sólo en el borde inferior de tabs activos.',
+      },
+      elevation: { dark: shadows(dark), light: shadows(light) },
+      motion: {
+        duration: group(dark, 'motion.duration.'),
+        easing: group(dark, 'motion.easing.'),
+        rules: [
+          'Ninguna respuesta de interfaz supera los 400 ms: la retroalimentación se siente tardía.',
+          'Sólo se animan opacity y transform. Nunca width, height, top ni left.',
+          'Con prefers-reduced-motion: reduce, toda animación baja a opacity en 90 ms y el fondo animado queda quieto.',
+        ],
+      },
+      semantic: {
+        dark: { ...group(dark, 'color.state.'), 'line-interactive': get(dark, 'color.border.interactive') },
+        light: { ...group(light, 'color.state.'), 'line-interactive': get(light, 'color.border.interactive') },
+      },
+      scene: {
+        note: 'Colores de escenas animadas (fondos). NO son colores de texto ni de control: su contraste no aplica a WCAG de texto.',
+        dark: group(dark, 'color.scene.'),
       },
     },
     null,

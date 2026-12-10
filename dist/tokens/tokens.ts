@@ -75,13 +75,6 @@ export const scales = {
         "Liberation Serif",
         "serif"
       ],
-      "mono": [
-        "JetBrains Mono",
-        "ui-monospace",
-        "Cascadia Code",
-        "Consolas",
-        "monospace"
-      ],
       "ui": [
         "ui-sans-serif",
         "-apple-system",
@@ -90,43 +83,188 @@ export const scales = {
         "Helvetica Neue",
         "Arial",
         "sans-serif"
+      ],
+      "mono": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "Cascadia Code",
+        "Consolas",
+        "monospace"
       ]
     },
     "size": {
-      "body": "13px",
-      "body-lg": "15px",
-      "caption": "12px",
-      "code": "12px",
-      "display": "36px",
       "display-xl": "48px",
-      "eyebrow": "11px",
+      "display": "36px",
       "h1": "28px",
       "h2": "21px",
-      "h3": "17px"
+      "h3": "17px",
+      "body-lg": "15px",
+      "body": "13px",
+      "caption": "12px",
+      "eyebrow": "11px",
+      "code": "12px"
     },
     "lineHeight": {
-      "body": 1.55,
-      "body-lg": 1.55,
-      "caption": 1.45,
-      "code": 1.5,
-      "display": 1.1,
       "display-xl": 1.05,
-      "eyebrow": 1.2,
+      "display": 1.1,
       "h1": 1.15,
       "h2": 1.25,
-      "h3": 1.35
+      "h3": 1.35,
+      "body-lg": 1.55,
+      "body": 1.55,
+      "caption": 1.45,
+      "eyebrow": 1.2,
+      "code": 1.5
     },
     "tracking": {
-      "body": "0em",
-      "body-lg": "0em",
-      "caption": "0em",
-      "code": "0em",
-      "display": "-0.015em",
       "display-xl": "-0.02em",
-      "eyebrow": "0.12em",
+      "display": "-0.015em",
       "h1": "-0.01em",
       "h2": "-0.005em",
-      "h3": "0em"
+      "h3": "0em",
+      "body-lg": "0em",
+      "body": "0em",
+      "caption": "0em",
+      "eyebrow": "0.12em",
+      "code": "0em"
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "fontFamily": [
+        "Times New Roman",
+        "Times",
+        "Liberation Serif",
+        "serif"
+      ],
+      "fontSize": "48px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.02em",
+      "lineHeight": 1.05
+    },
+    "display": {
+      "fontFamily": [
+        "Times New Roman",
+        "Times",
+        "Liberation Serif",
+        "serif"
+      ],
+      "fontSize": "36px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.015em",
+      "lineHeight": 1.1
+    },
+    "h1": {
+      "fontFamily": [
+        "Times New Roman",
+        "Times",
+        "Liberation Serif",
+        "serif"
+      ],
+      "fontSize": "28px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.01em",
+      "lineHeight": 1.15
+    },
+    "h2": {
+      "fontFamily": [
+        "Times New Roman",
+        "Times",
+        "Liberation Serif",
+        "serif"
+      ],
+      "fontSize": "21px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.005em",
+      "lineHeight": 1.25
+    },
+    "h3": {
+      "fontFamily": [
+        "ui-sans-serif",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "fontSize": "17px",
+      "fontWeight": 600,
+      "letterSpacing": "0em",
+      "lineHeight": 1.35
+    },
+    "body-lg": {
+      "fontFamily": [
+        "ui-sans-serif",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "fontSize": "15px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": 1.55
+    },
+    "body": {
+      "fontFamily": [
+        "ui-sans-serif",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "fontSize": "13px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": 1.55
+    },
+    "caption": {
+      "fontFamily": [
+        "ui-sans-serif",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": 1.45
+    },
+    "eyebrow": {
+      "fontFamily": [
+        "ui-sans-serif",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "fontSize": "11px",
+      "fontWeight": 600,
+      "letterSpacing": "0.12em",
+      "lineHeight": 1.2
+    },
+    "code": {
+      "fontFamily": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "Cascadia Code",
+        "Consolas",
+        "monospace"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": 1.5
     }
   },
   "space": {
@@ -144,11 +282,11 @@ export const scales = {
   },
   "radius": {
     "hairline": "2px",
-    "lg": "12px",
-    "md": "8px",
-    "pill": "999px",
     "sm": "6px",
-    "xl": "16px"
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "pill": "999px"
   },
   "border": {
     "width": {
@@ -161,26 +299,26 @@ export const scales = {
   },
   "layout": {
     "breakpoint": {
-      "lg": "1024px",
-      "md": "768px",
       "sm": "480px",
-      "tv": "1920px",
-      "xl": "1440px"
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1440px",
+      "tv": "1920px"
     }
   },
   "motion": {
     "duration": {
-      "ambient": "900ms",
-      "base": "240ms",
-      "fast": "160ms",
       "instant": "90ms",
-      "slow": "400ms"
+      "fast": "160ms",
+      "base": "240ms",
+      "slow": "400ms",
+      "ambient": "900ms"
     },
     "easing": {
-      "accelerate": [
-        0.4,
-        0,
-        1,
+      "standard": [
+        0.2,
+        0.8,
+        0.2,
         1
       ],
       "decelerate": [
@@ -189,16 +327,16 @@ export const scales = {
         0.2,
         1
       ],
+      "accelerate": [
+        0.4,
+        0,
+        1,
+        1
+      ],
       "spring": [
         0.34,
         1.4,
         0.36,
-        1
-      ],
-      "standard": [
-        0.2,
-        0.8,
-        0.2,
         1
       ]
     }

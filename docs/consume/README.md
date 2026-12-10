@@ -12,8 +12,9 @@ cambio de paleta; una que usa un hex, no. Este archivo es el contrato; después 
 3. **Los roles que no existen en un modo no se inventan.** `--color-brand-deep`, `--scene-*`,
    `--glass-surface` y `--glass-blur` existen sólo en dark; `--color-surface-sunken` sólo en light. Si un
    componente necesita un relleno profundo en light, usa `--color-surface-raised`.
-4. **Las garantías son parte del contrato.** Un rol es texto si cumple 4.5:1 y es no-texto si cumple 3:1; el
-   generador lo verifica en ambos modos y la CI falla si alguno baja. El detalle por rol está en
+4. **Las garantías son parte del contrato.** El generador mide y falla el build cuando algún rol gateado baja
+   de su umbral: los roles de texto sobre las tres superficies, los de no-texto sobre las suyas, y la tinta sobre
+   marca y acento. La CI corre ese gate en cada push. El detalle por rol está en
    `docs/design-system.md` §2 y en `docs/design-tokens.svg`.
 
 | Garantía | Qué cubre |

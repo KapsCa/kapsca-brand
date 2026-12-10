@@ -23,9 +23,9 @@ versión por espacio disponible es la regla; escalar una sola versión hasta que
 
 | Tiers | Asset | Destino | Uso |
 |---|---|---|---|
-| 1. Lockup completo | `kapsca-logo-principal-transparente.png` / `.svg` | README, portadas, presentaciones, banner | cuando hay lugar para el conjunto marca + wordmark |
+| 1. Lockup completo | `kapsca-logo-principal-transparente.png` (raster) y `kapsca-logo-principal.svg` (vector) | README, portadas, presentaciones, banner | cuando hay lugar para el conjunto marca + wordmark |
 | 2. Marca principal | los mismos vectores en ancho reducido | headers de app, cabeceras angostas | cuando el lockup completo no entra con aire |
-| 3. Isotipo solo | `kapsca-isotipo-transparente.png` / `.svg` | avatares, iconos de app, redes | cuando no hay lugar para texto |
+| 3. Isotipo solo | `kapsca-isotipo-transparente.png` (raster) y `kapsca-isotipo.svg` (vector) | avatares, iconos de app, redes | cuando no hay lugar para texto |
 | 4. Micro | `favicon.ico` | pestaña, tile de 16-64 px | tiene set propio por tamaño: no se escala el isotipo |
 
 **Unidad de espacio.** La unidad es el **ancho del isotipo** (`U`). El área de respeto es `0.25 U` en cada
@@ -50,7 +50,7 @@ circular, en un favicon de 16 px y en dark mode. Si falla en alguno de los cuatr
 
 ## 3. Reglas de color (ambas prohibiciones han sido medidas)
 
-1. `#A28FFF` (brand) sobre blanco = **2.66:1**. En modo claro, el violeta de marca NO sirve como texto: usar `#4A35B0` (8.32:1).
+1. `#A28FFF` (brand) sobre blanco = **2.66:1**. En modo claro, el violeta de marca NO sirve como texto: usar `#4A35B0` (8.65:1 sobre blanco, 8.32:1 sobre el canvas claro).
 2. `#E5384F` (accent) sobre `#A28FFF` = **1.58:1**. NO poner rojo sobre violeta claro: se lee como mancha, no como acento.
 3. Dark por defecto; light solo vía `data-theme` explícito, nunca `prefers-color-scheme` (una app dark-only cambió su paleta con el SO).
 

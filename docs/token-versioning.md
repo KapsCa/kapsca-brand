@@ -47,6 +47,9 @@ Un token no se borra: se deprime primero.
 - La fuente de verdad es `tokens/*.tokens.json` (DTCG 2025.10). `docs/tokens.css`, `docs/tokens.json` y todo `dist/tokens/**` son **generados**: no se editan a mano.
 - `docs/tokens.extended.json` se retiró. Sus grupos viven ahora en `tokens/scales.tokens.json` (tipografía, espacio, radio, bordes, tamaño, layout, movimiento) y `tokens/semantic.tokens.json` (estados y bordes). Quien lo leyera por herramienta debe pasar a `dist/tokens/dtcg/tokens.dark.json` o `tokens.light.json`.
 - Las custom properties conservan nombre y valor: `--color-ink`, `--space-0.5`, `--shadow-e1` y el resto siguen existiendo igual.
+- **Corrección de valor en light**: `--color-surface-raised` resolvía `#1C1646` (el valor de dark heredado por
+  el cascade) y ahora resuelve `#F2F0FA`, el equivalente claro que el README ya documentaba. Los `--tracking-*`
+  se normalizan (`0` → `0em`, `-0.010em` → `-0.01em`): mismo valor computado.
 - Se agregan roles que antes sólo estaban en la prosa: `--border-hairline`, `--border-strong`, `--size-touch-target`, `--breakpoint-*`, `--glass-border`.
 
 ### 1.0.0 — paleta índigo

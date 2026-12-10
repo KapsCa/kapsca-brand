@@ -12,6 +12,7 @@ import {
   emitCss,
   emitDart,
   emitDtcg,
+  emitLegacyExtended,
   emitLegacyTokens,
   emitOklch,
   emitSwift,
@@ -79,12 +80,18 @@ const TEXT_ROLES = [
   'color.text.strong',
   'color.text.muted',
   'color.brand.base',
+  'color.brand.strong',
   'color.state.danger-text',
   'color.state.info-text',
   'color.state.success-text',
   'color.state.warning-text',
 ];
 const BACKINGS = ['color.surface.canvas', 'color.surface.panel', 'color.surface.raised'];
+/** Roles de no texto, cada uno con las superficies sobre las que su garantía aplica. */
+const UI_ROLES = [
+  ['color.focus', ['color.surface.canvas', 'color.surface.panel']],
+  ['color.border.strong', ['color.surface.canvas', 'color.surface.panel']],
+];
 
 /** Falla si un rol no alcanza su umbral AA sobre alguna de sus superficies. */
 export function assertAA(resolved, mode) {
@@ -105,6 +112,16 @@ export function assertAA(resolved, mode) {
       const bg = resolved.get(backing).value;
       const ratio = contrast(border.value, bg);
       if (ratio < AA_UI) problems.push(`${mode}: color.border.interactive sobre ${backing} = ${ratio.toFixed(2)} < ${AA_UI}`);
+    }
+  }
+  for (const [role, surfaces] of UI_ROLES) {
+    const entry = resolved.get(role);
+    if (!entry) continue;
+    for (const backing of surfaces) {
+      if (!resolved.get(backing)) continue;
+      const bg = resolved.get(backing).value;
+      const ratio = contrast(entry.value, bg);
+      if (ratio < AA_UI) problems.push(`${mode}: ${role} sobre ${backing} = ${ratio.toFixed(2)} < ${AA_UI}`);
     }
   }
   for (const [ink, fill] of [
@@ -130,6 +147,7 @@ export function buildTokens({ root, write = true, forceStale = false }) {
   const files = new Map();
   files.set('docs/tokens.css', emitCss(dark, light));
   files.set('docs/tokens.json', emitLegacyTokens(dark, light));
+  files.set('docs/tokens.extended.json', emitLegacyExtended(dark, light));
   files.set('docs/tokens.oklch.json', emitOklch(dark, light));
   files.set('docs/design-tokens.svg', boardSvg(dark, light));
   files.set('dist/tokens/tokens.tailwind.css', emitTailwind(dark, light));

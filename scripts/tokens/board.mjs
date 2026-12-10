@@ -89,7 +89,7 @@ export function boardSvg(dark, light) {
     for (const t of spaces) {
       const w = Math.max(parseFloat(t.value), 2);
       spaceSvg += `
-      <rect x="${sx}" y="${spaceY + 14}" width="${w}" height="16" rx="2" fill="${meta.accentFill}"/>
+      <rect x="${sx}" y="${spaceY + 14}" width="${w}" height="16" rx="2" fill="${meta.brandFill}"/>
       <text x="${sx}" y="${spaceY + 48}" font-family="${esc(meta.mono)}" font-size="10" fill="${meta.muted}">${esc(t.path.split('.').pop())}</text>`;
       sx += Math.max(w, 10) + 16;
     }
@@ -125,12 +125,71 @@ export function boardSvg(dark, light) {
     for (const t of [...map.values()].filter((t) => t.path.startsWith('motion.duration.'))) {
       const w = Math.round(parseFloat(t.value) / 4);
       motionSvg += `
-      <rect x="${mx}" y="${motionY + 14}" width="${w}" height="12" rx="6" fill="${meta.accentFill}"/>
+      <rect x="${mx}" y="${motionY + 14}" width="${w}" height="12" rx="6" fill="${meta.brandFill}"/>
       <text x="${mx}" y="${motionY + 44}" font-family="${esc(meta.mono)}" font-size="10" fill="${meta.muted}">${esc(t.path.split('.').pop())} ${esc(t.value)}</text>`;
       mx += Math.max(w, 40) + 20;
     }
 
-    const height = motionY + 66;
+    const specY = motionY + 76;
+    const cardShadow = `filter="url(#${meta.filterId})"`;
+    const specimenSvg = `
+  <text x="${PAD}" y="${specY}" font-family="${esc(meta.ui)}" font-size="12" font-weight="600" fill="${meta.muted}">COMPONENTES</text>
+  <g transform="translate(${PAD} ${specY + 16})">
+    <rect width="120" height="40" rx="8" fill="${meta.brandFill}"/>
+    <text x="60" y="25" text-anchor="middle" font-family="${esc(meta.ui)}" font-size="13" font-weight="500" fill="${meta.onAccent}">Acción</text>
+    <rect x="140" width="120" height="40" rx="8" fill="none" stroke="${meta.lineInteractive}"/>
+    <text x="200" y="25" text-anchor="middle" font-family="${esc(meta.ui)}" font-size="13" fill="${meta.ink}">Secundario</text>
+    <rect x="280" width="120" height="40" rx="8" fill="${meta.accentFill}"/>
+    <text x="340" y="25" text-anchor="middle" font-family="${esc(meta.ui)}" font-size="13" font-weight="500" fill="${meta.onAccent}">Borrar</text>
+    <rect x="424" y="-2" width="196" height="44" rx="10" fill="none" stroke="${meta.focus}" stroke-width="2"/>
+    <rect x="428" width="188" height="40" rx="8" fill="${meta.surface}" stroke="${meta.lineInteractive}"/>
+    <text x="442" y="25" font-family="${esc(meta.ui)}" font-size="13" fill="${meta.muted}">Buscar…</text>
+    <rect x="648" width="150" height="84" rx="12" fill="${meta.surface}" stroke="${meta.line}" ${cardShadow}/>
+    <text x="664" y="28" font-family="${esc(meta.ui)}" font-size="13" font-weight="600" fill="${meta.ink}">Tarjeta</text>
+    <text x="664" y="48" font-family="${esc(meta.ui)}" font-size="12" fill="${meta.muted}">con elevación e1</text>
+    <rect x="822" width="64" height="22" rx="999" fill="${meta.raised}"/>
+    <text x="854" y="15" text-anchor="middle" font-family="${esc(meta.ui)}" font-size="11" font-weight="600" fill="${meta.ink}">Beta</text>
+    <rect x="900" y="0" width="96" height="22" rx="999" fill="none" stroke="${meta.dangerText}"/>
+    <text x="948" y="15" text-anchor="middle" font-family="${esc(meta.ui)}" font-size="11" font-weight="600" fill="${meta.dangerText}">Error</text>
+  </g>`;
+
+    const matrixY = specY + 132;
+    const pairCols = [
+      ['canvas', 'color.surface.canvas'],
+      ['panel', 'color.surface.panel'],
+      ['raised', 'color.surface.raised'],
+    ].filter(([, p]) => map.get(p));
+    const pairRows = [
+      ['ink', 'color.text.strong', 4.5],
+      ['ink-muted', 'color.text.muted', 4.5],
+      ['brand', 'color.brand.base', 4.5],
+      ['brand-strong', 'color.brand.strong', 4.5],
+      ['danger-text', 'color.state.danger-text', 4.5],
+      ['line-interactive', 'color.border.interactive', 3],
+      ['focus', 'color.state.focus', 3],
+    ].filter(([, p]) => map.get(p));
+    const cellW = 132;
+    let matrixSvg = `
+  <text x="${PAD}" y="${matrixY}" font-family="${esc(meta.ui)}" font-size="12" font-weight="600" fill="${meta.muted}">CONTRASTE POR PAR (mínimo: texto 4.5 · no texto 3)</text>`;
+    pairCols.forEach(([label], i) => {
+      matrixSvg += `
+  <text x="${PAD + 180 + i * cellW}" y="${matrixY + 18}" font-family="${esc(meta.mono)}" font-size="10" fill="${meta.muted}">${esc(label)}</text>`;
+    });
+    pairRows.forEach(([label, path, min], row) => {
+      const y = matrixY + 40 + row * 20;
+      matrixSvg += `
+  <text x="${PAD}" y="${y}" font-family="${esc(meta.mono)}" font-size="11" fill="${meta.ink}">${esc(label)}</text>`;
+      pairCols.forEach(([, backing], i) => {
+        const bg = map.get(backing).value;
+        const ratio = contrast(flatten(map.get(path).value, bg), bg);
+        const ok = ratio >= min;
+        matrixSvg += `
+  <rect x="${PAD + 180 + i * cellW}" y="${y - 11}" width="64" height="16" rx="3" fill="${ok ? meta.okFill : meta.dangerFill}" fill-opacity="0.22"/>
+  <text x="${PAD + 186 + i * cellW}" y="${y}" font-family="${esc(meta.mono)}" font-size="10" fill="${ok ? meta.okInk : meta.dangerText}">${ratio.toFixed(2)} ${ok ? 'ok' : 'no'}</text>`;
+      });
+    });
+
+    const height = matrixY + 40 + pairRows.length * 20 + 24;
     const body = `
   <rect width="1600" height="${height}" fill="${meta.canvas}"/>
   <text x="${PAD}" y="${PAD + 26}" font-family="${esc(meta.display)}" font-size="32" font-weight="700" fill="${meta.ink}">${esc(meta.title)}</text>
@@ -142,7 +201,9 @@ export function boardSvg(dark, light) {
   ${spaceSvg}
   ${radSvg}
   ${elevSvg}
-  ${motionSvg}`;
+  ${motionSvg}
+  ${specimenSvg}
+  ${matrixSvg}`;
     return { body, height };
   };
 
@@ -156,7 +217,15 @@ export function boardSvg(dark, light) {
     line: val(dark, 'color.border.decorative'),
     surface: val(dark, 'color.surface.panel'),
     raised: val(dark, 'color.surface.raised'),
-    accentFill: val(dark, 'color.brand.base'),
+    accentFill: val(dark, 'color.accent.base'),
+    brandFill: val(dark, 'color.brand.base'),
+    onAccent: val(dark, 'color.brand.on'),
+    lineInteractive: val(dark, 'color.border.interactive'),
+    focus: val(dark, 'color.state.focus'),
+    dangerText: val(dark, 'color.state.danger-text'),
+    dangerFill: val(dark, 'color.state.danger'),
+    okFill: val(dark, 'color.state.success'),
+    okInk: val(dark, 'color.state.success-text'),
     display: val(dark, 'font.family.display').join(', '),
     ui: val(dark, 'font.family.ui').join(', '),
     mono: val(dark, 'font.family.mono').join(', '),
@@ -173,7 +242,15 @@ export function boardSvg(dark, light) {
     line: val(light, 'color.border.decorative'),
     surface: val(light, 'color.surface.panel'),
     raised: val(light, 'color.surface.raised'),
-    accentFill: val(light, 'color.brand.base'),
+    accentFill: val(light, 'color.accent.base'),
+    brandFill: val(light, 'color.brand.base'),
+    onAccent: val(light, 'color.brand.on'),
+    lineInteractive: val(light, 'color.border.interactive'),
+    focus: val(light, 'color.state.focus'),
+    dangerText: val(light, 'color.state.danger-text'),
+    dangerFill: val(light, 'color.state.danger'),
+    okFill: val(light, 'color.state.success'),
+    okInk: val(light, 'color.state.success-text'),
     display: val(light, 'font.family.display').join(', '),
     ui: val(light, 'font.family.ui').join(', '),
     mono: val(light, 'font.family.mono').join(', '),
@@ -183,6 +260,7 @@ export function boardSvg(dark, light) {
   const total = darkBoard.height + lightBoard.height;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="${total}" viewBox="0 0 1600 ${total}" role="img" aria-label="Tablero de design tokens KapsCa: roles de color con contraste medido, tipografía, espacio, radios, elevación y movimiento en los modos dark y light">
   <title>KapsCa design tokens</title>
+  <desc>GENERATED by scripts/build-tokens.mjs from tokens/*.tokens.json. Do not edit by hand.</desc>
   <defs>
     <filter id="elev-dark" x="-20%" y="-20%" width="140%" height="160%">
       <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>

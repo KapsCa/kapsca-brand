@@ -93,7 +93,7 @@ import UIKit
 label.textColor = KapsCaColor.textStrong
 label.font = .systemFont(ofSize: 13) // escala tipográfica en docs/tokens.css (--text-*) y docs/tokens.json
 view.backgroundColor = KapsCaColor.surfacePanel
-view.layer.cornerRadius = KapsCaRadius.lg
+view.layer.cornerRadius = KapsCaRadius.radiusLg
 ```
 
 - `KapsCaColor.*` son `UIColor` dinámicos: resuelven light/dark según el trait collection. Un rol que sólo

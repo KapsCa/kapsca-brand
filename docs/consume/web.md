@@ -52,8 +52,10 @@ duplicar valores (`dist/tokens/tokens.tailwind.css` ya lo trae generado):
 ```
 
 Con eso quedan disponibles `bg-canvas`, `bg-surface`, `text-ink`, `text-ink-muted`, `border-line-interactive`,
-`rounded-lg`, `shadow-e2`, `text-body`, `font-display`, `duration-fast`, `ease-standard`,
-`breakpoint-tv:*`. El cambio de modo sigue saliendo de `data-theme`, no de Tailwind.
+`rounded-lg`, `shadow-e2`, `text-body`, `font-display`, `ease-standard`,
+`breakpoint-tv:*`. Las duraciones y el resto de variables que Tailwind no tiene como namespace se usan
+directo: `transition-duration: var(--duration-fast)`. El cambio de modo sigue saliendo de `data-theme`, no de
+Tailwind.
 
 ```jsx
 export function Button({ children }) {
