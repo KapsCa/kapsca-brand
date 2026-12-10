@@ -1,0 +1,80 @@
+{
+  "$extensions": {
+    "com.kapsca.mode": "light",
+    "com.kapsca.audited": "2026-12-08"
+  },
+  "$description": "Primitivas del modo light. No repite las rutas que sólo existen en dark (brand-deep, glass, escena): el resolutor las omite en este modo en vez de inventar valores.",
+  "color": {
+    "$type": "color",
+    "raw": {
+      "canvas": { "$value": "#FBFAFD" },
+      "surface": { "$value": "#FFFFFF" },
+      "surface-sunken": { "$value": "#F2F0FA" },
+      "surface-raised": { "$value": "#F2F0FA" },
+      "brand": { "$value": "#4A35B0" },
+      "brand-strong": { "$value": "#3E2B9B" },
+      "accent": { "$value": "#C42B40" },
+      "ink": { "$value": "#1B1420" },
+      "ink-muted": { "$value": "#585471" },
+      "line": { "$value": "#E0DCF0" },
+      "line-strong": { "$value": "#8F8AA6" },
+      "on-accent": { "$value": "#FFFFFF" },
+      "scrim": { "$value": "#1B142080" },
+      "success": { "$value": "#1F7A5C" },
+      "success-text": { "$value": "#1F7A5C" },
+      "warning": { "$value": "#8A5A00" },
+      "warning-text": { "$value": "#8A5A00" },
+      "info": { "$value": "#4A35B0" },
+      "info-text": { "$value": "#4A35B0" },
+      "danger": { "$value": "#C42B40" },
+      "danger-text": { "$value": "#C42B40" },
+      "focus": { "$value": "#4A35B0" },
+      "line-interactive": { "$value": "#6E699C" },
+      "disabled": { "$value": "#1B142061" }
+    }
+  },
+  "shadow": {
+    "raw": {
+      "e0": {
+        "$type": "string",
+        "$value": "none"
+      },
+      "e1": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#1B14200F",
+            "offsetX": "0px",
+            "offsetY": "1px",
+            "blur": "2px",
+            "spread": "0px"
+          }
+        ]
+      },
+      "e2": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#1B142014",
+            "offsetX": "0px",
+            "offsetY": "8px",
+            "blur": "24px",
+            "spread": "0px"
+          }
+        ]
+      },
+      "e3": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "#1B14201F",
+            "offsetX": "0px",
+            "offsetY": "24px",
+            "blur": "64px",
+            "spread": "0px"
+          }
+        ]
+      }
+    }
+  }
+}

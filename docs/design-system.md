@@ -1,13 +1,16 @@
-# Design system — KapsCa (v1)
+# Design system — KapsCa (v2)
 
 Este documento es la **capa de sistema** del kit de marca. No reemplaza nada: se apoya en los otros dos.
 
 | Archivo | Responde |
 |---|---|
-| `tokens.json` | Qué colores existen y cuánto contrastan (auditado 2026-12-08) |
+| `tokens/*.tokens.json` | **La fuente.** DTCG 2025.10: primitivas por modo, semánticos con alias y escalas |
+| `tokens.json` | Qué colores existen en cada modo (vista de compatibilidad, generada) |
 | `brand-guide.md` | Qué asset se usa dónde y qué no se hace con el logo |
 | `design-system.md` | **Cómo se construye una interfaz**: tipografía, espacio, radio, elevación, movimiento, componentes y estados |
-| `tokens.extended.json` | Los grupos nuevos, en formato consumible. Se compone con `tokens.json` (`$extends`), no lo duplica |
+| `consume/` | Cómo se consume el kit en cada plataforma |
+| `token-versioning.md` | SemVer, deprecación y migraciones |
+| `design-tokens.svg` | El tablero visual, generado desde los tokens |
 
 Las medidas de este documento son **calculadas, no estimadas**: contraste WCAG 2.x por par sobre el canvas y sobre `surface` de cada tema. El script de verificación está al final.
 
@@ -26,6 +29,11 @@ Las medidas de este documento son **calculadas, no estimadas**: contraste WCAG 2
 ## 2. Color
 
 ### 2.1 Roles (dark, el tema por defecto)
+
+![Tablero de tokens: cada rol sobre su superficie con el contraste medido, la escala tipográfica, el espacio, los radios, la elevación, el movimiento y los especímenes de componentes](design-tokens.svg)
+
+El tablero (`design-tokens.svg`) se genera desde los mismos tokens: no es un mockup y no se edita a mano.
+
 
 | Rol | Token | Valor | Contraste medido | Uso |
 |---|---|---|---|---|
@@ -318,3 +326,63 @@ console.log("ink/canvas", cr("#ECE9F2","#0D0E12"));'
 ```
 
 Criterios: **texto ≥4.5:1** (≥3:1 si es ≥21 px o bold ≥17 px), **límites de control y iconos con significado ≥3:1**, y ningún estado comunicado sólo por color.
+
+Desde la 2.0.0 esto ya no depende de que alguien se acuerde de correr el bloque de arriba: `npm test`
+verifica los pares auditados con tolerancia 0.05, el techo AA de cada rol en ambos modos, que ningún alias
+se rompa y que la prosa no cite un color que el kit ya no tiene. `npm run tokens:check` falla si un artefacto
+versionado se desfasó de `tokens/`. Los dos corren en CI en cada push y en cada pull request.
+
+---
+
+## 13. Consumo en cualquier plataforma
+
+El contrato es el mismo en cualquier destino: **roles semánticos, no valores**. Una app que consume
+`color.brand.base` sobrevive a un cambio de paleta; una que consume un hex, no.
+
+1. **Roles.** Los que están en `§2.1` y `§2.2`. Son iguales en todos los modos: sólo cambia la primitiva a la que apuntan.
+2. **Modos.** Dark es el defecto. Light se activa con `data-theme="light"` explícito, nunca con `prefers-color-scheme`.
+3. **Roles que no existen en un modo** no se inventan: `brand-deep` sólo existe en dark y `surface-sunken` sólo en light. Si un componente necesita un relleno oscuro en light, se usa `surface-raised`, no una versión aclarada a mano.
+4. **Garantías.** Texto ≥4.5:1 y límites de control e iconos con significado ≥3:1 sobre `canvas`, `surface` y `surface-raised`. Está verificado en CI, no es una intención.
+
+| Destino | Artefacto | Guía |
+|---|---|---|
+| Web (CSS, React, Vue, Svelte) | `docs/tokens.css` | [`consume/web.md`](consume/web.md) |
+| Web con Tailwind v4 | `dist/tokens/tokens.tailwind.css` | [`consume/web.md`](consume/web.md) |
+| Flutter | `dist/tokens/tokens.dart` | [`consume/mobile.md`](consume/mobile.md) |
+| React Native | `dist/tokens/tokens.ts` | [`consume/mobile.md`](consume/mobile.md) |
+| Android nativo | `dist/tokens/android/values*/tokens.xml` | [`consume/mobile.md`](consume/mobile.md) |
+| iOS | `dist/tokens/Tokens.swift` | [`consume/mobile.md`](consume/mobile.md) |
+| TV / 10-foot UI | lo mismo que su runtime + reglas de distancia | [`consume/tv.md`](consume/tv.md) |
+| Figma, Tokens Studio, Penpot | `dist/tokens/dtcg/tokens.{dark,light}.json` | [`consume/design-tools.md`](consume/design-tools.md) |
+| Cualquier otro runtime | `docs/tokens.oklch.json` o el CSS como diccionario | [`consume/README.md`](consume/README.md) |
+
+## 14. Contrato de preset por proyecto
+
+El kit es de marca personal: cada proyecto puede tener carácter propio sin dejar de ser KapsCa. La línea es
+esta, y no se negocia por comodidad.
+
+| Zona | Qué incluye |
+|---|---|
+| **Bloqueada** | roles semánticos y sus nombres, escalas de espacio, tipografía y radio, motion, garantías de contraste, la regla de no inventar hex, dark por defecto con light explícito |
+| **Libre** | acento secundario del proyecto (derivado en OKLCH del tono de marca, con contraste verificado), escena o arte de fondo, tipografía display opcional si el proyecto la justifica, densidad |
+
+**Cuando hace falta un valor que no existe**, el camino es agregar el token en `tokens/`, correr
+`npm run tokens:build` y `npm test`: nunca hardcodear un valor en el componente. Un valor repetido dos veces
+es un token o no existe.
+
+## 15. Vidrio: dónde se puede usar y qué no garantiza
+
+El vidrio (`--glass-surface`, `--glass-blur`, `--glass-border`) existe sólo sobre escena animada. Tres reglas:
+
+1. **Nunca sobre texto largo**: la legibilidad cae con el movimiento detrás. El vidrio va en paneles de chrome, no en el cuerpo de un documento.
+2. **El contraste no es garantizable sobre cualquier fondo.** WCAG mide pares opacos; un panel con alfa sobre un escritorio arbitrario no tiene un par fijo. La garantía AA del kit se sostiene con superficies opacas o con opacidad al 100 %.
+3. **El vidrio sólo existe en dark.** En light no hay `glass-surface` ni `glass-blur`: si un proyecto light necesita un panel elevado, usa `surface-raised` con `shadow-e2`.
+
+## 16. Versionado y deprecación
+
+Los tokens son una API. Un token no se borra: se deprime con `$deprecated` y un reemplazo, se mantiene
+usable durante **dos minors** y se elimina sólo en un major. Si un proyecto tiene que tocar código, config o
+archivos de diseño para adoptar un release, ese release es breaking y lleva nota de migración.
+
+La política completa, con la tabla de SemVer y las migraciones registradas, vive en
+[`token-versioning.md`](token-versioning.md).

@@ -13,7 +13,7 @@
 <p><strong>La fuente unica de la marca: logos, banners, favicons y una paleta con contraste medido.</strong></p>
 
 <p>
-<img alt="Version" src="https://img.shields.io/badge/Version-v0.2.0-E5384F?style=for-the-badge&labelColor=160F26" />
+<img alt="Version" src="https://img.shields.io/badge/Version-v1.0.0-E5384F?style=for-the-badge&labelColor=160F26" />
 <img alt="Assets" src="https://img.shields.io/badge/Assets-22-8A7AFF?style=for-the-badge&labelColor=160F26" />
 <img alt="Licencia" src="https://img.shields.io/badge/Licencia-propietaria-8A7AFF?style=for-the-badge&labelColor=160F26" />
 </p>
@@ -84,16 +84,19 @@ estaba en 276-297, del lado rosa del violeta. El movimiento medido es de ~20 dE 
 Los tokens dicen que colores existen. El sistema dice como se construye una interfaz con ellos:
 tipografia, espacio, radios, elevacion, movimiento, componentes y estados.
 
-| Archivo | Que es |
+| Archivo | Qué es |
 |---|---|
-| `docs/design-system.md` | El sistema completo: principios, escala tipografica, componentes y anti-patrones |
-| `docs/tokens.extended.json` | Los grupos nuevos (tipografia, espacio, radio, elevacion, motion, semanticos). Se compone con `tokens.json`, no lo duplica |
-| `docs/tokens.css` | Custom properties listas para consumir. Generado desde los dos JSON: no se edita a mano |
+| `docs/design-system.md` | El sistema completo: principios, escala tipográfica, componentes y anti-patrones |
+| `tokens/` | La fuente DTCG: primitivas por modo, semánticos con alias y escalas |
+| `docs/tokens.css` | Custom properties listas para consumir. **Generado** desde `tokens/`: no se edita a mano |
+| `docs/design-tokens.svg` | El tablero visual del sistema, generado desde los mismos tokens |
+| `docs/consume/` | Cómo se consume: web, mobile, TV, herramientas de diseño y cualquier runtime |
+| `docs/token-versioning.md` | SemVer, deprecación y migraciones |
 
 Dos defectos del kit que el sistema corrige, medidos:
 
-3. `line` (`#3A2445`) da **1.39:1** sobre `canvas`: sirve para separadores, nunca para el borde de un control. Para eso esta `line-interactive` (`#7C6B86`, 3.82:1 sobre `surface`).
-4. `accent` como texto de error sobre `surface` da **4.45:1**: no llega a AA. Para texto esta `danger-text` (`#F3657A`, 6.17:1).
+3. `line` (`#2D2650`) da **1.38:1** sobre `canvas`: sirve para separadores, nunca para el borde de un control. Para eso está `line-interactive` (`#7772AC`, 4.23:1 sobre `surface`).
+4. `accent` como texto de error sobre `surface` da **4.43:1**: no llega a AA. Para texto está `danger-text` (`#F3657A`, 6.15:1).
 
 Regla de composicion: el PNG `-dark` tiene el fondo `#0D0E12` horneado y solo va en contextos de ese color
 (avatares, social preview, fondos propios). En un README de GitHub se usa el transparente, o el monocromo
@@ -120,6 +123,40 @@ idempotente:
 
 Los repositorios nuevos lo reciben automaticamente desde `repo-bootstrap`
 ([kkapsca-skills](https://github.com/KapsCa/kkapsca-skills)), que copia el bundle del pipeline.
+
+<img width="100%" alt="Tablero de tokens KapsCa: roles de color con su contraste medido, escala tipografica, espacio, radios, elevacion, movimiento y especimenes de componentes, en dark y light" src="docs/design-tokens.svg" />
+
+Ese tablero no se dibuja: lo genera `npm run tokens:build` desde `tokens/`. Si un valor cambia, cambia la imagen
+en el mismo commit, y la CI falla si el versionado difiere de lo que produce el generador.
+
+## Tokens
+
+La fuente es **DTCG 2025.10** —el formato de design tokens que llegó a su primera versión estable en
+octubre de 2025— y de ahí sale todo por generación: ningún artefacto se edita a mano. La CI corre el
+contrato en cada push y falla si un rol pierde su contraste o si un archivo se desfasa.
+
+| Artefacto | Para qué |
+|---|---|
+| `tokens/*.tokens.json` | la fuente: primitivas por modo, semánticos con alias, escalas |
+| `docs/tokens.css` | custom properties (`:root`/dark y `[data-theme="light"]`) |
+| `docs/design-tokens.svg` | tablero visual: swatches, contraste por par, tipografía, espacio, radios, elevación y motion |
+| `dist/tokens/tokens.tailwind.css` | `@theme inline` para Tailwind v4 |
+| `dist/tokens/tokens.ts` | roles y escalas tipadas |
+| `dist/tokens/tokens.dart` | `ThemeData` + `ThemeExtension` para Flutter |
+| `dist/tokens/Tokens.swift` | iOS y tvOS, con colores dinámicos |
+| `dist/tokens/android/values*/tokens.xml` | Android, con `values-night` para dark |
+| `dist/tokens/dtcg/tokens.{dark,light}.json` | DTCG para herramientas de diseño |
+| `docs/tokens.oklch.json` | cada rol en OKLCH, para derivar acentos por proyecto |
+
+```bash
+npm run tokens:build   # regenera los artefactos
+npm run tokens:check   # falla si el repo quedó desfasado
+npm test               # contrato: alias, contraste AA, emisores y prosa
+```
+
+Consumo por plataforma, con web, mobile, TV y herramientas de diseño: [`docs/consume/`](docs/consume/).
+Versionado y deprecación: [`docs/token-versioning.md`](docs/token-versioning.md).
+La skill que aplica el kit a un proyecto nuevo es **Kkaps-DS** ([`skills/kkaps-ds/`](skills/kkaps-ds/)).
 
 ## Release
 

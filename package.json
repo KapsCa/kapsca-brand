@@ -1,0 +1,15 @@
+{
+  "name": "@kapsca/brand-tokens",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fuente DTCG y generador de los artefactos de consumo del kit KapsCa.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "test": "node --test scripts/tokens.test.mjs"
+  }
+}

@@ -1,0 +1,39 @@
+name: tokens
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      # v7.0.1, pinned by full SHA (same pin as the security and dist workflows).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # El generador no tiene dependencias: usa el Node del runner en vez de sumar una acción más.
+      # Requiere Node >= 20 (package.json engines); si el runner lo cambia, el drift lo delata.
+      - name: Node version
+        run: node --version
+
+      # Sobre pull_request de un fork, el autor controla los scripts que corre este job. El riesgo está acotado
+      # a propósito: permissions contents:read, checkout por SHA completo, sin secrets y sin escritura al repo.
+
+      - name: Contrato de tokens (alias, contraste AA, emisores, prosa)
+        run: npm test
+
+      - name: Los artefactos versionados coinciden con la fuente
+        run: npm run tokens:check
+
+      - name: El árbol queda limpio después de verificar
+        run: |
+          # git status y no git diff: un artefacto generado que nadie commiteó también es drift.
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            echo "::error::Hay artefactos generados sin commitear"
+            exit 1
+          fi
