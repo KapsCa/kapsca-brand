@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0](https://github.com/KapsCa/kapsca-brand/compare/kapsca-brand-v1.0.0...kapsca-brand-v1.1.0) (2026-12-10)
+
+
+### Features
+
+* usage preview, redrawn flow diagram and HTML sample page ([#18](https://github.com/KapsCa/kapsca-brand/issues/18)) ([ef68ad7](https://github.com/KapsCa/kapsca-brand/commit/ef68ad7ef89c14a9c07c184f7ab3cff95c00eba6))
+
 ## [1.0.0](https://github.com/KapsCa/kapsca-brand/compare/kapsca-brand-v0.2.0...kapsca-brand-v1.0.0) (2026-12-08)
 
 
