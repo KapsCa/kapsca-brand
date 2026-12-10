@@ -91,6 +91,7 @@ tipografia, espacio, radios, elevacion, movimiento, componentes y estados.
 | `docs/tokens.css` | Custom properties listas para consumir. **Generado** desde `tokens/`: no se edita a mano |
 | `docs/design-tokens.svg` | El tablero visual del sistema, generado desde los mismos tokens |
 | `docs/consume/` | Cómo se consume: web, mobile, TV, herramientas de diseño y cualquier runtime |
+| `docs/preview.html` | Preview interactivo: una pantalla de app armada sólo con los tokens, con cambio de tema. Abrila en el navegador (GitHub la muestra como código) |
 | `docs/token-versioning.md` | SemVer, deprecación y migraciones |
 
 Dos defectos del kit que el sistema corrige, medidos:

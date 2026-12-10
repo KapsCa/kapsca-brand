@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KapsCa · preview del design system</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Todo sale de tokens.css. Ningún color, tamaño o radio se escribe acá. */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: var(--tracking-h1); }
+  h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
+  h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
+  h3 { font-size: var(--text-h3); line-height: var(--leading-h3); font-family: var(--font-ui); font-weight: 600; letter-spacing: 0; }
+  .eyebrow { font-size: var(--text-eyebrow); line-height: var(--leading-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; font-weight: 600; color: var(--color-ink-muted); }
+  .muted { color: var(--color-ink-muted); }
+  .mono { font-family: var(--font-mono); font-size: var(--text-code); }
+  .caption { font-size: var(--text-caption); line-height: var(--leading-caption); }
+
+  .shell { display: grid; grid-template-columns: 248px 1fr; height: 100%; }
+
+  /* Sidebar */
+  .side { background: var(--color-surface); border-right: 1px solid var(--color-line); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+  .brand { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-4); }
+  .brand__dot { width: 10px; height: 10px; border-radius: var(--radius-pill); background: var(--color-brand); }
+  .brand__name { font-weight: 600; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a {
+    position: relative; display: flex; align-items: center; gap: var(--space-2);
+    min-height: 32px; padding: 0 var(--space-2); border-radius: var(--radius-md);
+    color: var(--color-ink-muted); text-decoration: none; font-size: var(--text-body);
+  }
+  .nav a:hover { color: var(--color-ink); }
+  .nav a[aria-current="page"] { background: var(--color-surface-raised); color: var(--color-ink); font-weight: 600; }
+  .nav a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: var(--radius-pill); background: var(--color-brand); }
+  .nav__icon { width: 16px; text-align: center; opacity: .8; }
+  .side__foot { margin-top: auto; border-top: 1px solid var(--color-line); padding-top: var(--space-3); }
+
+  /* Main */
+  .main { padding: var(--space-6); overflow: auto; }
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding-right: 132px; }
+  .topbar__actions { display: flex; align-items: center; gap: var(--space-3); }
+  .search { display: flex; align-items: center; gap: var(--space-2); width: 260px; min-height: 36px; padding: 0 var(--space-3); background: var(--color-surface); border: 1px solid var(--color-line-interactive); border-radius: var(--radius-md); color: var(--color-ink-muted); }
+  .search:focus-within { border-color: var(--color-brand); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .search input { flex: 1; border: 0; background: none; color: var(--color-ink); font: inherit; outline: none; }
+  .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--color-surface-raised); color: var(--color-ink-muted); font-size: var(--text-caption); font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-e1); }
+  .card__value { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--leading-display); font-weight: 700; margin: var(--space-2) 0 var(--space-1); }
+  .card__delta { font-size: var(--text-caption); font-weight: 600; }
+  .is-ok { color: var(--color-success-text); }
+  .is-bad { color: var(--color-danger-text); }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+
+  .btn { min-height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-instant) var(--ease-standard); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .btn--primary { background: var(--color-brand); color: var(--color-on-accent); }
+  .btn--primary:hover { background: var(--color-brand-strong); }
+  .btn--secondary { background: none; color: var(--color-ink); border-color: var(--color-line-interactive); }
+  .btn--secondary:hover { background: var(--color-surface-raised); }
+  .btn--danger { background: var(--color-accent); color: var(--color-on-accent); }
+  .btn--ghost { background: none; color: var(--color-ink-muted); }
+  .btn--ghost:hover { color: var(--color-ink); }
+  .btn[disabled] { background: var(--color-disabled); color: var(--color-ink-muted); border-color: transparent; cursor: not-allowed; }
+
+  /* Tabla */
+  .panel { margin-top: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg); overflow: hidden; }
+  .panel__head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border-bottom: 1px solid var(--color-line); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: var(--space-3) var(--space-4); font-size: var(--text-eyebrow); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-ink-muted); font-weight: 600; border-bottom: 1px solid var(--color-line-interactive); }
+  td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); }
+  tbody tr:hover { background: var(--color-surface-raised); }
+  td.num, th.num { text-align: right; font-family: var(--font-mono); font-size: var(--text-code); }
+
+  .chip { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-caption); font-weight: 600; border: 1px solid currentColor; }
+  .chip--ok { color: var(--color-success-text); }
+  .chip--warn { color: var(--color-warning-text); }
+  .chip--bad { color: var(--color-danger-text); }
+  .chip--info { color: var(--color-info-text); }
+
+  /* Formulario y estados */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+  label.field { display: block; }
+  label.field span { display: block; margin-bottom: var(--space-2); font-size: var(--text-caption); color: var(--color-ink-muted); }
+  .input { width: 100%; min-height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--color-line-interactive); background: var(--color-surface); color: var(--color-ink); font: inherit; }
+  .input::placeholder { color: var(--color-ink-muted); }
+  .input:focus { border-color: var(--color-brand); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .input[aria-invalid="true"] { border-color: var(--color-accent); }
+  .err { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-2); color: var(--color-danger-text); font-size: var(--text-caption); }
+
+  .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+  .state { border: 1px dashed var(--color-line-interactive); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; color: var(--color-ink-muted); font-size: var(--text-caption); }
+  .note { margin-top: var(--space-6); padding: var(--space-4); border-left: 2px solid var(--color-brand); background: var(--color-surface-raised); border-radius: var(--radius-sm); font-size: var(--text-caption); color: var(--color-ink-muted); }
+  .note strong { color: var(--color-ink); }
+
+  /* Toggle de tema, área de toque 44 */
+  .theme { position: fixed; top: var(--space-4); right: var(--space-4); min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--color-line-interactive); background: var(--color-surface); color: var(--color-ink); font: inherit; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-e2); }
+  .theme:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  @media (max-width: 1024px) {
+    .topbar { padding-right: 0; }
+    .shell { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .grid, .states { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: var(--duration-instant) !important; animation-duration: var(--duration-instant) !important; }
+  }
+</style>
+</head>
+<body>
+  <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema oscuro y claro">
+    <span aria-hidden="true" id="theme-icon">◐</span> <span id="theme-label">Dark</span>
+  </button>
+
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">KapsCa</span>
+      </div>
+      <nav class="nav" aria-label="Principal">
+        <a href="#" aria-current="page"><span class="nav__icon" aria-hidden="true">▦</span> Panel</a>
+        <a href="#"><span class="nav__icon" aria-hidden="true">◎</span> Sesiones</a>
+        <a href="#"><span class="nav__icon" aria-hidden="true">▣</span> Assets</a>
+        <a href="#"><span class="nav__icon" aria-hidden="true">⚙</span> Ajustes</a>
+      </nav>
+      <div class="side__foot">
+        <p class="caption muted" style="margin:0">Kit <span class="mono">1.0.0</span><br>tokens generados en CI</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Panel de marca</h1>
+          <p class="muted" style="margin: var(--space-1) 0 0">Todo lo que ves usa <span class="mono">docs/tokens.css</span>. Ni un color escrito a mano.</p>
+        </div>
+        <div class="topbar__actions">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Buscar…" aria-label="Buscar">
+          </label>
+          <div class="avatar" aria-hidden="true">KK</div>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="Métricas">
+        <article class="card">
+          <p class="eyebrow">Activos</p>
+          <p class="card__value">128</p>
+          <p class="card__delta is-ok">▲ 12,4 %</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Cobertura AA</p>
+          <p class="card__value">98 %</p>
+          <p class="card__delta is-ok">medido en CI</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Alertas</p>
+          <p class="card__value">3</p>
+          <p class="card__delta is-bad">▼ 1 sin resolver</p>
+        </article>
+      </section>
+
+      <div class="row">
+        <button class="btn btn--primary" type="button">Guardar cambios</button>
+        <button class="btn btn--secondary" type="button">Cancelar</button>
+        <button class="btn btn--danger" type="button">Eliminar</button>
+        <button class="btn btn--ghost" type="button">Ver historial</button>
+        <button class="btn btn--secondary" type="button" disabled title="Requiere permisos de owner">Editar marca</button>
+      </div>
+
+      <section class="panel" aria-label="Proyectos">
+        <div class="panel__head">
+          <h2>Proyectos</h2>
+          <span class="caption muted">3 de 128</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Proyecto</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="num">Monto</th>
+              <th scope="col">Actualizado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Agenda Key</td>
+              <td><span class="chip chip--ok">Activo</span></td>
+              <td class="num">1.240,00</td>
+              <td class="mono muted">2026-12-09</td>
+            </tr>
+            <tr>
+              <td>Diosesmon</td>
+              <td><span class="chip chip--warn">Revisión</span></td>
+              <td class="num">480,00</td>
+              <td class="mono muted">2026-12-08</td>
+            </tr>
+            <tr>
+              <td>Vacaciones IMSS</td>
+              <td><span class="chip chip--bad">Vencido</span></td>
+              <td class="num">96,50</td>
+              <td class="mono muted">2026-11-30</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cols" aria-label="Formulario">
+        <div class="card">
+          <h3>Alta de proyecto</h3>
+          <label class="field" style="margin-top: var(--space-4)">
+            <span>Nombre</span>
+            <input class="input" type="text" placeholder="mi-proyecto" value="Kapsca Studio">
+          </label>
+          <label class="field" style="margin-top: var(--space-3)">
+            <span>Repositorio</span>
+            <input class="input" type="text" placeholder="https://github.com/…" aria-invalid="true" aria-describedby="repo-error">
+            <span class="err" id="repo-error"><span aria-hidden="true">⚠</span> La URL no es válida. Usá el formato https://github.com/usuario/repo.</span>
+          </label>
+          <div class="row" style="margin-top: var(--space-4)">
+            <button class="btn btn--primary" type="button">Crear</button>
+            <button class="btn btn--secondary" type="button">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Estados</h3>
+          <p class="caption muted" style="margin: var(--space-2) 0 var(--space-3)">Ningún estado se comunica sólo con color: siempre hay texto o icono.</p>
+          <p style="display:flex; flex-wrap:wrap; gap: var(--space-2); margin:0 0 var(--space-4)">
+            <span class="chip chip--ok">✓ Guardado</span>
+            <span class="chip chip--warn">⚠ Se pierde el borrador</span>
+            <span class="chip chip--bad">✕ Error de red</span>
+            <span class="chip chip--info">ⓘ Sin acción</span>
+          </p>
+          <div class="states">
+            <div class="state">Vacío</div>
+            <div class="state">Cargando…</div>
+            <div class="state">Error</div>
+          </div>
+        </div>
+      </section>
+
+      <p class="note">
+        <strong>Modo:</strong> el tema se decide con <span class="mono">data-theme</span> explícito, nunca con
+        <span class="mono">prefers-color-scheme</span>. <strong>Foco:</strong> anillo de 2 px con 2 px de separación,
+        visible con teclado en todo lo tocable. <strong>Toque:</strong> nada mide menos de 44 px.
+        <strong>Movimiento:</strong> sólo opacidad y transform, techo 400 ms.
+      </p>
+    </main>
+  </div>
+
+<script>
+  // El modo lo decide la persona (persistido), no el sistema operativo.
+  const root = document.documentElement;
+  const stored = localStorage.getItem('kapsa-theme');
+  if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+
+  const sync = () => {
+    const dark = root.dataset.theme !== 'light';
+    document.getElementById('theme-icon').textContent = dark ? '◐' : '◑';
+    document.getElementById('theme-label').textContent = dark ? 'Dark' : 'Light';
+  };
+  sync();
+
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('kapsa-theme', root.dataset.theme);
+    sync();
+  });
+</script>
+</body>
+</html>

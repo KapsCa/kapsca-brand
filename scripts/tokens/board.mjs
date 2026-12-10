@@ -1,6 +1,7 @@
 // Tablero visual del kit: se genera, no se dibuja. Un cambio de token lo regenera en el mismo commit.
 
 import { contrast, flatten, rgbToOklch } from './color.mjs';
+import { previewBlock, PREVIEW_HEIGHT } from './preview.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -189,7 +190,9 @@ export function boardSvg(dark, light) {
       });
     });
 
-    const height = matrixY + 40 + pairRows.length * 20 + 24;
+    const previewY = matrixY + 40 + pairRows.length * 20 + 32;
+    const previewSvg = previewBlock(meta, PAD, previewY + 16);
+    const height = previewY + 16 + PREVIEW_HEIGHT + 24;
     const body = `
   <rect width="1600" height="${height}" fill="${meta.canvas}"/>
   <text x="${PAD}" y="${PAD + 26}" font-family="${esc(meta.display)}" font-size="32" font-weight="700" fill="${meta.ink}">${esc(meta.title)}</text>
@@ -203,7 +206,8 @@ export function boardSvg(dark, light) {
   ${elevSvg}
   ${motionSvg}
   ${specimenSvg}
-  ${matrixSvg}`;
+  ${matrixSvg}
+  ${previewSvg}`;
     return { body, height };
   };
 
@@ -226,6 +230,9 @@ export function boardSvg(dark, light) {
     dangerFill: val(dark, 'color.state.danger'),
     okFill: val(dark, 'color.state.success'),
     okInk: val(dark, 'color.state.success-text'),
+    warningFill: val(dark, 'color.state.warning'),
+    warningInk: val(dark, 'color.state.warning-text'),
+    disabled: val(dark, 'color.state.disabled'),
     display: val(dark, 'font.family.display').join(', '),
     ui: val(dark, 'font.family.ui').join(', '),
     mono: val(dark, 'font.family.mono').join(', '),
@@ -251,6 +258,9 @@ export function boardSvg(dark, light) {
     dangerFill: val(light, 'color.state.danger'),
     okFill: val(light, 'color.state.success'),
     okInk: val(light, 'color.state.success-text'),
+    warningFill: val(light, 'color.state.warning'),
+    warningInk: val(light, 'color.state.warning-text'),
+    disabled: val(light, 'color.state.disabled'),
     display: val(light, 'font.family.display').join(', '),
     ui: val(light, 'font.family.ui').join(', '),
     mono: val(light, 'font.family.mono').join(', '),

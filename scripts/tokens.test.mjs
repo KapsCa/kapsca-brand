@@ -172,6 +172,7 @@ test('la prosa no cita colores que el kit ya no tiene', () => {
     'docs/consume/tv.md',
     'docs/consume/design-tools.md',
     'docs/assets/sot-flow.svg',
+    'docs/preview.html',
     'skills/kkaps-ds/SKILL.md',
     'skills/kkaps-ds/references/roles.md',
     'skills/kkaps-ds/references/checklist.md',
